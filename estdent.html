@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Esterilización | Facultad de Odontología U.C.S.M.</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/poppins@latest/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/poppins@latest/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/poppins@latest/700.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --purple:#7A4FC0; --purple-deep:#5A3699; --purple-soft:#EFE8FA;
+  --mint:#2FBF9B; --mint-soft:#E2F8F2;
+  --sky:#5BC6EA; --sky-soft:#E6F7FD;
+  --plomo:#39404C; --plomo-soft:#EDEEF1;
+  --amber:#E9A13B; --amber-soft:#FDF1DF;
+  --danger:#D9534F;
+  --green:#2FA35C; --green-soft:#DFF7E7;
+  --red:#E25555; --red-soft:#FDE3E3;
+  --bg:#F5F3FA; --card:#fff;
+  --shadow:0 8px 24px rgba(90,54,153,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--plomo);min-height:100vh;
+  background-image:radial-gradient(circle at 8% 12%, rgba(47,191,155,.08), transparent 32%),radial-gradient(circle at 92% 20%, rgba(91,198,234,.10), transparent 34%),radial-gradient(circle at 50% 95%, rgba(122,79,192,.07), transparent 40%);}
+button{font-family:inherit}
+.app-header{background:linear-gradient(135deg,var(--purple-deep),var(--purple) 55%,#9A6FE0);color:#fff;padding:18px 16px 46px}
+.header-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.logo-wrap{width:66px;height:66px;min-width:66px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.logo-wrap img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+.titles h1{font-size:1.12rem;font-weight:700;letter-spacing:.3px}
+.titles p{font-size:.74rem;opacity:.88}
+.clock{margin-left:auto;text-align:right;font-size:.68rem;background:rgba(255,255,255,.15);padding:8px 12px;border-radius:12px;line-height:1.35}
+.clock strong{display:block;font-size:.72rem;text-transform:capitalize}
+@media(max-width:560px){.clock{display:none}}
+.role-switch{max-width:1080px;margin:-26px auto 0;padding:0 16px;display:grid;grid-template-columns:1fr .55fr;gap:10px;position:relative;z-index:5}
+.role-btn{border:none;border-radius:14px;padding:14px;font-size:.9rem;font-weight:600;background:#fff;color:#7a8190;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s}
+.role-btn:active{transform:scale(.97)}
+.role-btn.on{background:linear-gradient(135deg,var(--purple),var(--purple-deep));color:#fff}
+#roleAdminBtn{padding:10px 6px;font-size:.72rem;border-radius:12px}
+main{max-width:1080px;margin:18px auto 40px;padding:0 16px}
+.subtabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stab{border:none;border-radius:12px;padding:12px;font-size:.82rem;font-weight:600;background:#fff;color:#7a8190;box-shadow:var(--shadow);cursor:pointer}
+.stab.on{background:var(--mint);color:#fff}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+.form-card{max-width:660px;margin:0 auto}
+.card-title{font-size:1.02rem;font-weight:700;color:var(--purple-deep)}
+.card-sub{font-size:.78rem;color:#6b7280;margin:4px 0 14px}
+.field{margin-bottom:15px}
+.field>label{font-size:.78rem;font-weight:600;display:block;margin-bottom:7px}
+.req{color:var(--danger)}
+.input{width:100%;border:2px solid #E4E0F0;border-radius:12px;padding:12px;font:inherit;font-size:.9rem;background:#FDFCFF;transition:border-color .2s, box-shadow .2s}
+.input:focus{border-color:var(--purple);outline:none;box-shadow:0 0 0 3px rgba(122,79,192,.15)}
+.stepper{display:flex;gap:8px;align-items:center}
+.step-btn{width:46px;height:46px;min-width:46px;border:none;border-radius:12px;background:var(--purple-soft);color:var(--purple-deep);font-size:1.25rem;font-weight:700;cursor:pointer}
+.step-btn:active{transform:scale(.94)}
+.stepper .input{text-align:center;font-weight:700;font-size:1.05rem}
+.chips-label{font-size:.68rem;font-weight:700;color:var(--purple-deep);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #E4E0F0;border-radius:999px;padding:8px 14px;font-size:.78rem;font-weight:600;cursor:pointer;background:#FAF9FD;color:#5b6472;transition:all .15s}
+.chip.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 4px 10px rgba(122,79,192,.3)}
+.chip.pack.on{background:var(--sky);border-color:var(--sky);color:#085A75}
+.other-wrap{display:none;margin-top:10px;background:var(--mint-soft);border:1.5px dashed var(--mint);border-radius:12px;padding:12px}
+.other-wrap label{font-size:.75rem;font-weight:600;display:block;margin-bottom:6px;color:#0E8A6D}
+.btn{border:none;border-radius:12px;padding:12px 16px;font-size:.88rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s, box-shadow .15s;width:100%}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple-deep));color:#fff;box-shadow:0 6px 16px rgba(90,54,153,.35)}
+.btn-mint{background:linear-gradient(135deg,#3AD6B0,var(--mint));color:#fff;box-shadow:0 5px 14px rgba(47,191,155,.35)}
+.btn-sky{background:linear-gradient(135deg,#8ADCF5,var(--sky));color:#085A75;box-shadow:0 5px 14px rgba(91,198,234,.35)}
+.btn-amber{background:linear-gradient(135deg,#F6C069,var(--amber));color:#5C3D08;box-shadow:0 5px 14px rgba(233,161,59,.35)}
+.btn-ghost{background:var(--purple-soft);color:var(--purple-deep)}
+.btn-outline{background:#fff;border:2px solid #E4E0F0;color:#7a8190}
+.btn-excel{background:linear-gradient(135deg,#2BB673,#147A43);color:#fff;box-shadow:0 5px 14px rgba(20,122,67,.35)}
+.btn-sm{padding:9px 12px;font-size:.75rem;border-radius:10px}
+.btn-big{width:100%;padding:15px;font-size:.98rem;border-radius:14px}
+.search-row{display:flex;gap:8px}
+.search-row .input{flex:1}
+.search-row .btn{width:auto;min-width:110px}
+#pickResults{margin-top:14px}
+.rec-card{background:#fff;border:1px solid #ECE8F5;border-left:5px solid var(--purple);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(90,54,153,.07)}
+.rec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.rec-head strong{color:var(--purple-deep);letter-spacing:1px}
+.badge-wrap{display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-size:.66rem;font-weight:600;white-space:nowrap}
+.badge.received{background:var(--sky-soft);color:#0B7FA8}
+.badge.ready{background:var(--mint-soft);color:#0E8A6D}
+.badge.completed{background:var(--mint);color:#fff}
+.rec-name{font-weight:600;margin:5px 0 3px;font-size:.92rem}
+.rec-meta{font-size:.76rem;color:#5b6472;margin:3px 0}
+.locker-tag{background:var(--purple);color:#fff;border-radius:8px;padding:2px 9px;font-weight:700}
+.dim{color:#9aa1ad}
+.rec-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(max-width:430px){.rec-actions{grid-template-columns:1fr}}
+.wait-note{background:var(--sky-soft);border:1.5px dashed var(--sky);color:#085A75;border-radius:12px;padding:10px;font-size:.76rem;margin-top:10px;text-align:center;font-weight:600}
+.pend-note{background:var(--amber-soft);border:1.5px dashed var(--amber);color:#8a5a10;border-radius:12px;padding:10px;font-size:.74rem;margin-top:8px}
+.my-lockers{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stamp{display:inline-block;background:linear-gradient(135deg,#3AD6B0,var(--mint));color:#fff;font-size:1.9rem;font-weight:700;letter-spacing:5px;padding:16px 38px;border-radius:16px;box-shadow:0 10px 26px rgba(47,191,155,.5);transform:rotate(-2deg);margin:14px auto}
+.stamp-sm{font-size:1.05rem;letter-spacing:3px;padding:10px 20px;margin:10px auto 2px;display:inline-block}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.admin-tabs{display:flex;gap:5px;background:#fff;padding:6px;border-radius:14px;box-shadow:var(--shadow);flex-wrap:wrap}
+.atab{border:none;background:transparent;padding:9px 14px;border-radius:10px;font-size:.78rem;font-weight:600;color:#7a8190;cursor:pointer}
+.atab.on{background:var(--purple);color:#fff}
+.admin-actions{display:flex;gap:6px;flex-wrap:wrap}
+.admin-actions .btn{width:auto}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:640px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);border-left:5px solid}
+.stat .num{font-size:1.5rem;font-weight:700;line-height:1.1}
+.stat .lbl{font-size:.7rem;color:#6b7280}
+.stat.sky{border-color:var(--sky)}.stat.sky .num{color:#0B7FA8}
+.stat.mint{border-color:var(--mint)}.stat.mint .num{color:#0E8A6D}
+.stat.purple{border-color:var(--purple)}.stat.purple .num{color:var(--purple-deep)}
+.stat.plomo{border-color:var(--plomo)}.stat.plomo .num{color:var(--plomo)}
+.pin-card{max-width:430px;margin:26px auto;text-align:center;padding:30px 24px}
+.pin-icon{font-size:2.6rem}
+.pin-card .btn{margin-top:12px}
+.empty-card{text-align:center;padding:36px 20px}
+.empty-icon{font-size:2.6rem}
+.empty-card .btn{width:auto;margin-top:12px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;font-size:.72rem;color:#5b6472;font-weight:600}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+.dot.free{background:var(--green-soft);border:2px solid var(--green)}
+.dot.used{background:var(--red-soft);border:2px solid var(--red)}
+.locker-row{display:grid;grid-template-columns:26px repeat(12,minmax(0,1fr));gap:5px;margin-bottom:8px;align-items:stretch}
+.locker-letter{font-weight:700;color:var(--purple-deep);font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.locker-cell{display:flex;flex-direction:column;gap:3px}
+.lc-code{font-size:.6rem;font-weight:700;color:var(--plomo);text-align:center}
+.locker{border-radius:7px;text-align:center;font-size:.62rem;font-weight:700;padding:6px 0;cursor:pointer;border:2px solid transparent;transition:transform .1s}
+.locker:active{transform:scale(.9)}
+.locker.free{background:var(--green-soft);color:#177A3D;border-color:var(--green)}
+.locker.used{background:var(--red-soft);color:#A31717;border-color:var(--red)}
+.locker.mine{box-shadow:0 0 0 3px var(--amber-soft);border-color:var(--amber)}
+.locker:disabled{cursor:not-allowed;opacity:.55}
+@media(max-width:640px){.locker-row{grid-template-columns:repeat(6,minmax(0,1fr))}.locker-letter{grid-column:1/-1;justify-content:flex-start;margin-top:6px}}
+.hist-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hist-top .btn{width:auto}
+.table-wrap{overflow:auto;border-radius:12px;border:1px solid #ECE8F5}
+table{border-collapse:collapse;font-size:.72rem;min-width:860px;width:100%}
+th{background:var(--purple-deep);color:#fff;padding:10px 8px;text-align:left;font-weight:600;white-space:nowrap}
+td{padding:9px 8px;border-top:1px solid #F0EDF8;vertical-align:top}
+tbody tr:nth-child(even) td{background:#FAF9FD}
+.overlay{position:fixed;inset:0;background:rgba(40,28,66,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px;animation:pop .22s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.m-title{font-size:.98rem;font-weight:700;color:var(--purple-deep);margin-bottom:8px}
+.m-rows{margin:10px 0}
+.trow{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px dashed #E5E1F0;font-size:.8rem}
+.trow span{color:#6b7280}
+.trow b{text-align:right}
+.m-btns{display:grid;gap:8px;margin-top:14px}
+.ticket{text-align:center}
+.ticket-logo{width:76px;height:76px;border-radius:50%;margin:0 auto 6px;display:block}
+.ticket h3{color:var(--purple-deep);font-size:1rem}
+.ticket-code{font-size:1.9rem;font-weight:700;color:var(--purple-deep);letter-spacing:4px;background:var(--purple-soft);border-radius:12px;padding:8px;margin:10px 0 4px;user-select:all}
+.ticket-note{font-size:.74rem;color:#6b7280;margin:6px 0}
+.ticket-rows{text-align:left;margin:12px 0}
+.ticket .btn{margin-top:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--plomo);color:#fff;padding:12px 22px;border-radius:999px;font-size:.8rem;font-weight:600;transition:.3s;z-index:90;opacity:0;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+#toast.warn{background:var(--amber);color:#4d3205}
+#toast.mint{background:var(--mint)}
+.app-footer{text-align:center;padding:10px 16px 26px;font-size:.7rem;color:#8a90a0}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="logo-wrap"><img id="hdrLogo" alt="Escudo Facultad de Odontología U.C.S.M." src=""></div>
+    <div class="titles">
+      <h1>Central de Esterilización</h1>
+      <p>Facultad de Odontología · U.C.S.M. — Arequipa, Perú</p>
+    </div>
+    <div class="clock" id="clockBox">—</div>
+  </div>
+</header>
+
+<div class="role-switch">
+  <button id="roleStudentBtn" class="role-btn on" onclick="switchRole('student')">🎓 ESTUDIANTE</button>
+  <button id="roleAdminBtn" class="role-btn" onclick="switchRole('admin')">🛠️ Admin</button>
+</div>
+
+<main>
+  <section id="viewStudent">
+    <div class="subtabs">
+      <button id="stuTabEntrega" class="stab on" onclick="switchStudentTab('entrega')">📥 Entrega de paquetes</button>
+      <button id="stuTabRecojo" class="stab" onclick="switchStudentTab('recojo')">📤 Recojo de paquetes</button>
+    </div>
+
+    <div id="paneEntrega">
+      <div class="card form-card">
+        <h2 class="card-title">Registro de entrega de instrumentales</h2>
+        <p class="card-sub">Completa los datos y presiona <b>ENTREGADO</b>. La fecha y hora se registrarán automáticamente y recibirás un código aleatorio de 5 caracteres para tu recojo.</p>
+        <div class="field">
+          <label for="stuName">Nombres y Apellidos <span class="req">* (obligatorio)</span></label>
+          <input id="stuName" class="input" type="text" maxlength="80" placeholder="Ej.: Juan Pérez Rodríguez" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="pkgCount">N° de paquetes entregados (rango 1 – 60)</label>
+          <div class="stepper">
+            <button type="button" class="step-btn" onclick="adjustPkg(-1)">−</button>
+            <input id="pkgCount" class="input" type="number" min="1" max="60" value="1" inputmode="numeric">
+            <button type="button" class="step-btn" onclick="adjustPkg(1)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Tipo de materiales <span class="req">*</span></label>
+          <div id="chipsBox"></div>
+          <div class="other-wrap" id="otherWrap">
+            <label for="otherInput">✏️ Describe los OTROS materiales que dejas:</label>
+            <textarea id="otherInput" class="input" rows="2" placeholder="Ej.: mangos de bisturí, arcos faciales…"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-big" onclick="submitDelivery()">✅ ENTREGADO — registrar fecha y hora</button>
+      </div>
+    </div>
+
+    <div id="paneRecojo" hidden>
+      <div class="card form-card">
+        <h2 class="card-title">Recojo de instrumentales esterilizados</h2>
+        <p class="card-sub">Busca con tu código de 5 caracteres o tus nombres y apellidos. Los botones <b>CONFORME</b> / <b>PENDIENTE</b> solo aparecen cuando tu paquete ya está LISTO.</p>
+        <div class="search-row">
+          <input id="pickSearch" class="input" type="text" placeholder="Código (ej.: K7Q2M) o nombres…">
+          <button class="btn btn-primary" onclick="searchPickup()">🔎 Buscar</button>
+        </div>
+        <div id="pickResults"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="viewAdmin" hidden></section>
+</main>
+
+<footer class="app-footer">
+  Área de Esterilización · Facultad de Odontología U.C.S.M. — Arequipa · Desde 1965<br>
+  Los datos se almacenan de forma permanente en este dispositivo (retención mínima: 6 meses).
+</footer>
+
+<div class="overlay" id="overlay"><div class="modal" id="modalBody"></div></div>
+<div id="toast"></div>
+
+<script>
+var LOGO_URL='https://image.qwenlm.ai/public_source/df6c5299-c57b-4021-a62f-467f4cc6b411/1a241d1ac-bdac-46a5-a805-3fd7e88f93d6.png';
+var LS_KEY='ucsm_esteril_v1';
+var WN_KEY='UCSMEST:';
+var DEFAULT_PIN='78907890';
+var LOCKER_ROWS=['A','B','C','D','E'];
+var LOCKER_COLS=[1,2,3,4,5,6,7,8,9,10,11,12];
+var LOCKER_SLOTS=['I','II'];
+var MAX_LOCKERS=3;
+var MATS_MAIN=['Trípodes','Curetas','Botadores','Fórceps','Algodoneras','Abre bocas','Cubetas','Espejos'];
+var MATS_PACKS=['Material de Endodoncia','Material de Cirugía','Material de Cariología','Material de Implantes'];
+
+var db=loadDB();
+var selMats=new Set();
+var adminOk=(sessGet('ucsm_admin_ok')==='1');
+var uiAdminTab='cola';
+var lockerTargetId=null;
+var lastSearch='';
+var toastTimer=null;
+
+function $id(i){return document.getElementById(i);}
+function nowISO(){return new Date().toISOString();}
+function uid(){return 'r'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function fmtDT(iso){if(!iso)return '—';var d=new Date(iso);return d.toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});}
+function dstr(x){var d=(x instanceof Date)?x:(x?new Date(x):null);if(!d||isNaN(d.getTime()))return '';return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function sessGet(k){try{return window.sessionStorage.getItem(k);}catch(e){return null;}}
+function sessSet(k,v){try{window.sessionStorage.setItem(k,v);}catch(e){}}
+function sessRem(k){try{window.sessionStorage.removeItem(k);}catch(e){}}
+function readLS(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
+function readSS(k){try{return window.sessionStorage.getItem(k);}catch(e){return null;}}
+function tryParse(s){if(!s)return null;try{var d=JSON.parse(s);return (d&&Array.isArray(d.records))?d:null;}catch(e){return null;}}
+function loadDB(){
+  var d=tryParse(readLS(LS_KEY))||tryParse(readLS(LS_KEY+'_bak'))||tryParse(readSS(LS_KEY));
+  if(!d){
+    var wn='';try{wn=window.name||'';}catch(e){}
+    if(wn.indexOf(WN_KEY)===0)d=tryParse(wn.slice(WN_KEY.length));
+  }
+  if(d){
+    d.pin=d.pin||DEFAULT_PIN;
+    if(d.pin==='1234')d.pin=DEFAULT_PIN;
+    d.usedCodes=d.usedCodes||[];
+    for(var i=0;i<d.records.length;i++){
+      var r=d.records[i];
+      if(!Array.isArray(r.lockers)){r.lockers=(r.locker&&typeof r.locker==='string')?[r.locker]:[];}
+      delete r.locker;
+    }
+    return d;
+  }
+  return {records:[],pin:DEFAULT_PIN,usedCodes:[]};
+}
+function saveDB(){
+  var s=JSON.stringify(db);
+  try{window.localStorage.setItem(LS_KEY,s);window.localStorage.setItem(LS_KEY+'_bak',s);}catch(e){}
+  try{window.sessionStorage.setItem(LS_KEY,s);}catch(e){}
+  try{window.name=WN_KEY+s;}catch(e){}
+}
+function purgeOld(){
+  var cutoff=Date.now()-180*86400000;
+  var before=db.records.length;
+  db.records=db.records.filter(function(r){
+    if(r.status==='completed'){var at=evAt(r,'delivery');if(at&&new Date(at).getTime()<cutoff)return false;}
+    return true;
+  });
+  if(db.records.length!==before)saveDB();
+}
+function findRec(id){return db.records.find(function(r){return r.id===id;});}
+function evAt(rec,type){var e=rec.events.find(function(x){return x.type===type;});return e?e.at:null;}
+function evLast(rec,type){var a=rec.events.filter(function(x){return x.type===type;});return a.length?a[a.length-1]:null;}
+function lastPending(r){var pc=evLast(r,'check');if(!pc)return null;var rs=evLast(r,'resolve');if(rs&&rs.ref===pc.at)return null;return pc;}
+function lockerMap(){
+  var m={};
+  for(var i=0;i<db.records.length;i++){
+    var r=db.records[i];
+    if(r.status==='completed')continue;
+    for(var j=0;j<r.lockers.length;j++){m[r.lockers[j]]=r;}
+  }
+  return m;
+}
+function lockersText(r){return r.lockers.length?r.lockers.join(', '):null;}
+function matsText(r){var t=r.materials.join(', ');if(r.other)t+=' (Otros: '+r.other+')';return t;}
+function toast(msg,type){var t=$id('toast');t.textContent=msg;t.className='show'+(type?' '+type:'');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className='';},2600);}
+function openModal(html){$id('modalBody').innerHTML=html;$id('overlay').classList.add('show');}
+function closeModal(){$id('overlay').classList.remove('show');}
+function trow(l,v){return '<div class="trow"><span>'+l+'</span><b>'+v+'</b></div>';}
+
+function genCode(){
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  db.usedCodes=db.usedCodes||[];
+  for(var a=0;a<600;a++){
+    var c='';
+    for(var i=0;i<5;i++){c+=chars.charAt(Math.floor(Math.random()*chars.length));}
+    var dup=db.usedCodes.indexOf(c)>=0;
+    if(!dup){for(var j=0;j<db.records.length;j++){if(db.records[j].code===c){dup=true;break;}}}
+    if(!dup){db.usedCodes.push(c);return c;}
+  }
+  var fb=Date.now().toString(36).slice(-5).toUpperCase();
+  db.usedCodes.push(fb);return fb;
+}
+
+function copyCode(txt){
+  function legacy(){
+    var ta=document.createElement('textarea');
+    ta.value=txt;ta.style.position='fixed';ta.style.left='-9999px';ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.focus();ta.select();
+    var ok=false;
+    try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    document.body.removeChild(ta);
+    if(ok){toast('Código '+txt+' copiado ✔','mint');}
+    else{toast('Tu código es: '+txt+' (selecciónalo y cópialo)');}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){toast('Código '+txt+' copiado ✔','mint');},function(){legacy();});
+  }else{legacy();}
+}
+
+function tickClock(){var d=new Date();$id('clockBox').innerHTML='<strong>'+d.toLocaleDateString('es-PE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})+'</strong>'+d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+
+function switchRole(role){
+  $id('viewStudent').hidden=(role!=='student');
+  $id('viewAdmin').hidden=(role!=='admin');
+  $id('roleStudentBtn').classList.toggle('on',role==='student');
+  $id('roleAdminBtn').classList.toggle('on',role==='admin');
+  if(role==='admin')renderAdmin();
+}
+function switchStudentTab(t){
+  $id('paneEntrega').hidden=(t!=='entrega');
+  $id('paneRecojo').hidden=(t!=='recojo');
+  $id('stuTabEntrega').classList.toggle('on',t==='entrega');
+  $id('stuTabRecojo').classList.toggle('on',t==='recojo');
+  if(t==='recojo'&&!$id('pickResults').innerHTML)renderPickupResults(null);
+}
+function switchAdminTab(t){uiAdminTab=t;renderAdmin();}
+
+function chipHTML(m,pack){
+  return '<button type="button" class="chip'+(pack?' pack':'')+(selMats.has(m)?' on':'')+'" data-mat="'+esc(m)+'">'+(m==='Otros'?'✏️ ':'')+esc(m)+'</button>';
+}
+function renderChips(){
+  var html='<div class="chips-label">Instrumental</div><div class="chips">';
+  for(var i=0;i<MATS_MAIN.length;i++){html+=chipHTML(MATS_MAIN[i],false);}
+  html+='</div><div class="chips-label">Packs de material</div><div class="chips">';
+  for(var p=0;p<MATS_PACKS.length;p++){html+=chipHTML(MATS_PACKS[p],true);}
+  html+='</div><div class="chips-label">Otra opción</div><div class="chips">'+chipHTML('Otros',false)+'</div>';
+  $id('chipsBox').innerHTML=html;
+}
+function chipClick(e){
+  var b=e.target.closest('.chip');if(!b)return;
+  var m=b.getAttribute('data-mat');
+  if(selMats.has(m)){selMats.delete(m);}else{selMats.add(m);}
+  renderChips();
+  $id('otherWrap').style.display=selMats.has('Otros')?'block':'none';
+}
+function adjustPkg(d){var i=$id('pkgCount');var v=parseInt(i.value,10);if(isNaN(v))v=1;v=Math.min(60,Math.max(1,v+d));i.value=v;}
+function submitDelivery(){
+  var name=$id('stuName').value.trim();
+  if(name.length<3){toast('⚠️ Ingresa tus nombres y apellidos (obligatorio)','warn');$id('stuName').focus();return;}
+  var pkg=parseInt($id('pkgCount').value,10);
+  if(isNaN(pkg)||pkg<1||pkg>60){toast('⚠️ El N° de paquetes debe estar entre 1 y 60','warn');return;}
+  if(selMats.size===0){toast('⚠️ Selecciona al menos un tipo de material','warn');return;}
+  var other=$id('otherInput').value.trim();
+  if(selMats.has('Otros')&&other.length<3){toast('⚠️ Describe los materiales de OTROS','warn');$id('otherInput').focus();return;}
+  var rec={id:uid(),code:genCode(),name:name,packages:pkg,materials:Array.from(selMats),other:other,lockers:[],status:'received',events:[{type:'delivery',at:nowISO()}]};
+  db.records.unshift(rec);saveDB();
+  $id('stuName').value='';$id('pkgCount').value=1;$id('otherInput').value='';
+  selMats.clear();renderChips();$id('otherWrap').style.display='none';
+  showTicket(rec);
+}
+function showTicket(rec){
+  openModal('<div class="ticket"><img class="ticket-logo" src="'+LOGO_URL+'" alt="logo">'+
+  '<h3>¡Entrega registrada correctamente!</h3>'+
+  '<div class="ticket-code">'+rec.code+'</div>'+
+  '<p class="ticket-note">📌 Este código aleatorio es único y permanente hasta que recojas tu paquete. ¡Guárdalo!</p>'+
+  '<div class="ticket-rows">'+
+  trow('Estudiante',esc(rec.name))+
+  trow('N° de paquetes',rec.packages)+
+  trow('Materiales',esc(matsText(rec)))+
+  trow('🕒 Fecha y hora de ENTREGA',fmtDT(evAt(rec,'delivery')))+
+  '</div>'+
+  '<button class="btn btn-ghost" onclick="copyCode(\''+rec.code+'\')">📋 Copiar código</button>'+
+  '<button class="btn btn-primary" onclick="closeModal()">Entendido</button></div>');
+}
+
+function doSearch(q){
+  var nq=norm(q);
+  return db.records.filter(function(r){return norm(r.name).indexOf(nq)>=0||norm(r.code).indexOf(nq)>=0;})
+    .sort(function(a,b){return evAt(b,'delivery').localeCompare(evAt(a,'delivery'));});
+}
+function searchPickup(){
+  var q=$id('pickSearch').value.trim();
+  if(!q){toast('⚠️ Ingresa tu código o tus nombres','warn');return;}
+  lastSearch=q;renderPickupResults(doSearch(q));
+}
+function refreshPickup(){if(lastSearch)renderPickupResults(doSearch(lastSearch));}
+function statusBadge(r){
+  if(r.status==='completed')return '<span class="badge completed">✔ ENTREGADO</span>';
+  if(r.status==='ready')return '<span class="badge ready">● LISTO PARA RECOJO</span>';
+  return '<span class="badge received">● EN ESTERILIZACIÓN</span>';
+}
+function renderPickupResults(res){
+  var box=$id('pickResults');
+  if(!res||!res.length){box.innerHTML='<div class="card empty-card" style="margin-top:4px"><div class="empty-icon">🔎</div><h3 class="card-title">Sin resultados</h3><p class="card-sub">No se encontraron registros con ese dato. Verifica tu código o nombres.</p></div>';return;}
+  var html='';
+  for(var i=0;i<res.length;i++){
+    var r=res[i];
+    var ready=evAt(r,'ready');var pk=evLast(r,'pickup');var lp=lastPending(r);var lt=lockersText(r);
+    var h='<div class="rec-card"><div class="rec-head"><strong>'+r.code+'</strong><span class="badge-wrap">'+statusBadge(r)+'</span></div>';
+    h+='<div class="rec-name">'+esc(r.name)+'</div>';
+    h+='<div class="rec-meta">📦 '+r.packages+' paquete(s) · 🧰 '+esc(matsText(r))+'</div>';
+    h+='<div class="rec-meta">🕒 Entrega: <b>'+fmtDT(evAt(r,'delivery'))+'</b></div>';
+    if(lt)h+='<div class="rec-meta">🗄️ Casillero(s): <b class="locker-tag">'+esc(lt)+'</b></div>';
+    if(ready)h+='<div class="rec-meta">✅ Esterilizado (listo): <b>'+fmtDT(ready)+'</b></div>';
+    if(r.status==='received'){
+      h+='<div class="wait-note">♨️ Tu paquete aún se encuentra en ESTERILIZACIÓN.<br>Cuando el área lo marque como LISTO, aquí aparecerán los botones CONFORME / PENDIENTE.</div>';
+    }else if(r.status==='ready'){
+      if(lp){h+='<div class="pend-note">⚠️ Reportaste PENDIENTE el '+fmtDT(lp.at)+(lp.note?': “'+esc(lp.note)+'”':'.')+'<br>El área ya fue notificada.</div>';}
+      h+='<div class="rec-actions">'+
+      '<button class="btn btn-mint" onclick="pickupConforme(\''+r.id+'\')">✔ CONFORME</button>'+
+      '<button class="btn btn-amber" onclick="pickupPendiente(\''+r.id+'\')">⏳ PENDIENTE</button></div>';
+    }else{
+      h+='<div style="text-align:center"><div class="stamp stamp-sm">✔ ENTREGADO</div>'+
+      (pk?'<div class="rec-meta">🕒 Recojo: <b>'+fmtDT(pk.at)+'</b></div>':'')+'</div>';
+    }
+    h+='</div>';
+    html+=h;
+  }
+  box.innerHTML=html;
+}
+function pickupConforme(id){
+  var r=findRec(id);if(!r)return;
+  var at=nowISO();
+  r.events.push({type:'pickup',result:'CONFORME',at:at});
+  r.status='completed';saveDB();
+  openModal('<div class="ticket"><img class="ticket-logo" src="'+LOGO_URL+'" alt="logo">'+
+  '<h3>Recojo CONFORME registrado</h3>'+
+  '<div class="stamp">✔ ENTREGADO</div>'+
+  '<div class="ticket-rows">'+
+  trow('Estudiante',esc(r.name))+trow('Código',r.code)+
+  trow('🕒 Fecha y hora de RECOJO',fmtDT(at))+trow('Resultado','CONFORME ✔')+'</div>'+
+  '<p class="ticket-note">Tu paquete te fue entregado con éxito. Gracias por confirmar.</p>'+
+  '<button class="btn btn-primary" onclick="closeModal()">Cerrar</button></div>');
+  refreshPickup();
+}
+function pickupPendiente(id){
+  var r=findRec(id);if(!r)return;
+  openModal('<div class="ticket"><img class="ticket-logo" src="'+LOGO_URL+'" alt="logo">'+
+  '<h3>Reporte de material PENDIENTE</h3>'+
+  '<p class="ticket-note">Código: <b>'+r.code+'</b> · Indica cuántos paquetes o qué materiales están pendientes por esterilizar (o cualquier detalle adicional). Se registrará la fecha y hora automáticamente.</p>'+
+  '<div class="field" style="text-align:left"><label for="pendNote">✏️ Detalle de pendientes (opcional pero recomendado)</label>'+
+  '<textarea id="pendNote" class="input" rows="3" placeholder="Ej.: Tengo 2 paquetes pendientes: curetas y bandejas…"></textarea></div>'+
+  '<div class="m-btns"><button class="btn btn-amber" onclick="confirmPendiente(\''+r.id+'\')">⏳ REGISTRAR PENDIENTE</button>'+
+  '<button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div></div>');
+}
+function confirmPendiente(id){
+  var r=findRec(id);if(!r)return;
+  var note=($id('pendNote').value||'').trim();
+  var at=nowISO();
+  r.events.push({type:'check',result:'PENDIENTE',note:note,at:at});saveDB();
+  openModal('<div class="ticket"><img class="ticket-logo" src="'+LOGO_URL+'" alt="logo"><h3>Reporte PENDIENTE registrado</h3>'+
+  '<div class="ticket-code">'+r.code+'</div><div class="ticket-rows">'+
+  trow('Estudiante',esc(r.name))+trow('🕒 Fecha y hora del reporte',fmtDT(at))+trow('Resultado','PENDIENTE ⏳')+
+  (note?trow('📝 Detalle',esc(note)):'')+'</div>'+
+  '<p class="ticket-note">El área de esterilización ya fue notificada de tus pendientes.</p>'+
+  '<button class="btn btn-primary" onclick="closeModal()">Cerrar</button></div>');
+  refreshPickup();
+}
+
+function pinHTML(){
+  return '<div class="card pin-card"><div class="pin-icon">🔐</div><h3 class="card-title">Acceso del responsable</h3>'+
+  '<p class="card-sub">Área exclusiva del personal encargado.</p>'+
+  '<input id="pinInput" type="password" class="input" placeholder="PIN de acceso" inputmode="numeric" maxlength="8">'+
+  '<button class="btn btn-primary" onclick="adminLogin()">🔓 INGRESAR</button></div>';
+}
+function adminLogin(){
+  var v=$id('pinInput').value.trim();
+  if(v===db.pin){adminOk=true;sessSet('ucsm_admin_ok','1');renderAdmin();toast('Bienvenido, administrador ✔','mint');}
+  else{toast('⚠️ PIN incorrecto','warn');}
+}
+function adminLogout(){adminOk=false;sessRem('ucsm_admin_ok');renderAdmin();}
+function statCard(icon,lbl,num,cls){return '<div class="stat '+cls+'"><div class="num">'+icon+' '+num+'</div><div class="lbl">'+lbl+'</div></div>';}
+function statsHTML(){
+  var act=db.records.filter(function(r){return r.status!=='completed';});
+  var nProc=act.filter(function(r){return r.status==='received';}).length;
+  var nReady=act.filter(function(r){return r.status==='ready';}).length;
+  var nComp=db.records.filter(function(r){return r.status==='completed';}).length;
+  var total=LOCKER_ROWS.length*LOCKER_COLS.length*LOCKER_SLOTS.length;
+  var free=total-Object.keys(lockerMap()).length;
+  return '<div class="stat-grid">'+statCard('♨️','En esterilización',nProc,'sky')+statCard('✅','Listos para recojo',nReady,'mint')+statCard('🗄️','Casilleros libres',free,'purple')+statCard('🏁','Entregados',nComp,'plomo')+'</div>';
+}
+function adminCard(r){
+  var ready=evAt(r,'ready');var lp=lastPending(r);var lt=lockersText(r);
+  var h='<div class="rec-card"><div class="rec-head"><strong>'+r.code+'</strong><span class="badge-wrap">'+statusBadge(r)+'</span></div>';
+  h+='<div class="rec-name">'+esc(r.name)+'</div>';
+  h+='<div class="rec-meta">📦 '+r.packages+' paquete(s) · 🧰 '+esc(matsText(r))+'</div>';
+  h+='<div class="rec-meta">🕒 Entrega: <b>'+fmtDT(evAt(r,'delivery'))+'</b></div>';
+  h+='<div class="rec-meta">🗄️ Casillero(s): '+(lt?'<b class="locker-tag">'+esc(lt)+'</b>':'<span class="dim">sin asignar</span>')+(ready?' &nbsp;·&nbsp; ✅ Esterilizado: <b>'+fmtDT(ready)+'</b>':'')+'</div>';
+  if(lp){
+    h+='<div class="pend-note">⚠️ <b>PENDIENTE reportado</b> el '+fmtDT(lp.at)+(lp.note?': “'+esc(lp.note)+'”':'.')+'</div>';
+    h+='<div style="margin-top:8px"><button class="btn btn-mint btn-sm" onclick="resolvePending(\''+r.id+'\')">✔ CONFIRMAR ENTREGA DE PENDIENTES</button></div>';
+  }
+  h+='<div class="rec-actions">';
+  h+='<button class="btn btn-ghost btn-sm" onclick="openLockerPicker(\''+r.id+'\')">🗄️ '+(lt?'Cambiar casilleros':'Asignar casillero')+' ('+r.lockers.length+'/'+MAX_LOCKERS+')</button>';
+  if(r.status==='received'){h+='<button class="btn btn-mint btn-sm" onclick="markReady(\''+r.id+'\')">♨️ MARCAR ESTERILIZADO (LISTO)</button>';}
+  else{h+='<button class="btn btn-sky btn-sm" onclick="backToProcess(\''+r.id+'\')">↩ Volver a proceso</button>';}
+  h+='</div></div>';return h;
+}
+function queueHTML(){
+  var act=db.records.filter(function(r){return r.status!=='completed';})
+    .sort(function(a,b){return evAt(a,'delivery').localeCompare(evAt(b,'delivery'));});
+  if(!act.length){
+    return '<div class="card empty-card"><div class="empty-icon">🧺</div><h3 class="card-title">Sin registros activos</h3>'+
+    '<p class="card-sub">Cuando los estudiantes entreguen paquetes aparecerán aquí en cola.</p>'+
+    (db.records.length===0?'<button class="btn btn-ghost" onclick="seedDemo()">✨ Cargar datos de demostración</button>':'')+'</div>';
+  }
+  var html='';for(var i=0;i<act.length;i++){html+=adminCard(act[i]);}
+  return '<div>'+html+'</div>';
+}
+function slotButtons(lm,mode,targetId){
+  var h='';
+  for(var ri=0;ri<LOCKER_ROWS.length;ri++){
+    var row=LOCKER_ROWS[ri];
+    h+='<div class="locker-row"><div class="locker-letter">'+row+'</div>';
+    for(var ci=0;ci<LOCKER_COLS.length;ci++){
+      var base=row+LOCKER_COLS[ci];
+      h+='<div class="locker-cell"><div class="lc-code">'+base+'</div>';
+      for(var si=0;si<LOCKER_SLOTS.length;si++){
+        var s=LOCKER_SLOTS[si];
+        var full=base+' - '+s;
+        var occ=lm[full];
+        var cls=occ?'used':'free';
+        var dis='';
+        if(mode==='pick'){
+          if(occ){dis=' disabled';if(occ.id===targetId){cls+=' mine';}}
+          h+='<button class="locker '+cls+'"'+dis+' onclick="pickLocker(\''+full+'\')">'+s+'</button>';
+        }else{
+          h+='<button class="locker '+cls+'" onclick="lockerCellClick(\''+full+'\')">'+s+'</button>';
+        }
+      }
+      h+='</div>';
+    }
+    h+='</div>';
+  }
+  return h;
+}
+function lockersHTML(){
+  var lm=lockerMap();
+  var h='<div class="card"><div class="legend"><span class="lg"><i class="dot free"></i>LIBRE (verde)</span><span class="lg"><i class="dot used"></i>OCUPADO (rojo)</span></div>';
+  h+=slotButtons(lm,'view',null);
+  h+='</div>';return h;
+}
+function lockerCellClick(full){
+  var occ=lockerMap()[full];
+  if(!occ){toast('Casillero '+full+' LIBRE ✔','mint');return;}
+  openModal('<h3 class="m-title">🗄️ Casillero '+esc(full)+' · OCUPADO</h3><div class="m-rows">'+
+    trow('Código',occ.code)+trow('Estudiante',esc(occ.name))+trow('Paquetes',occ.packages)+
+    trow('Materiales',esc(matsText(occ)))+trow('Entrega',fmtDT(evAt(occ,'delivery')))+
+    trow('Estado',(occ.status==='ready')?'✅ Listo para recojo':'♨️ En esterilización')+'</div>'+
+    '<div class="m-btns">'+
+    ((occ.status==='received')?'<button class="btn btn-mint" onclick="markReady(\''+occ.id+'\')">♨️ Marcar esterilizado (LISTO)</button>':'')+
+    '<button class="btn btn-amber" onclick="releaseSlot(\''+occ.id+'\',\''+full+'\')">🔓 Liberar este casillero</button>'+
+    '<button class="btn btn-ghost" onclick="closeModal()">Cerrar</button></div>');
+}
+function openLockerPicker(id){
+  lockerTargetId=id;var rec=findRec(id);var lm=lockerMap();
+  var h='<h3 class="m-title">🗄️ Casilleros de '+rec.code+' ('+rec.lockers.length+'/'+MAX_LOCKERS+')</h3>'+
+  '<p class="card-sub">'+esc(rec.name)+' · '+rec.packages+' paquete(s). Toca casilleros LIBRES (verde); al asignarlos quedarán OCUPADOS (rojo). Máximo '+MAX_LOCKERS+' por estudiante.</p>';
+  if(rec.lockers.length){
+    h+='<div class="chips-label">Asignados actualmente (toca para quitar)</div><div class="my-lockers">';
+    for(var i=0;i<rec.lockers.length;i++){
+      h+='<button class="chip on" onclick="releaseSlot(\''+id+'\',\''+esc(rec.lockers[i])+'\')">🗑️ '+esc(rec.lockers[i])+'</button>';
+    }
+    h+='</div>';
+  }
+  h+=slotButtons(lm,'pick',id);
+  h+='<div class="m-btns"><button class="btn btn-ghost" onclick="closeModal()">Listo</button></div>';
+  openModal(h);
+}
+function pickLocker(full){
+  var rec=findRec(lockerTargetId);if(!rec)return;
+  if(rec.lockers.indexOf(full)>=0){toast('Ese casillero ya está asignado','warn');return;}
+  if(rec.lockers.length>=MAX_LOCKERS){toast('⚠️ Máximo '+MAX_LOCKERS+' casilleros por estudiante','warn');return;}
+  rec.lockers.push(full);
+  rec.events.push({type:'locker',at:nowISO(),locker:full});
+  saveDB();renderAdmin();openLockerPicker(rec.id);
+  toast('Casillero '+full+' ahora OCUPADO por '+rec.code+' ✔','warn');
+}
+function releaseSlot(id,full){
+  var rec=findRec(id);if(!rec)return;
+  var idx=rec.lockers.indexOf(full);
+  if(idx>=0){rec.lockers.splice(idx,1);}
+  rec.events.push({type:'lockerFree',at:nowISO(),locker:full});
+  saveDB();renderAdmin();openLockerPicker(rec.id);
+  toast('Casillero '+full+' ahora LIBRE (verde)','mint');
+}
+function markReady(id){
+  var rec=findRec(id);if(!rec)return;
+  rec.status='ready';rec.events.push({type:'ready',at:nowISO()});
+  saveDB();closeModal();renderAdmin();toast(rec.code+' marcado como LISTO ✔','mint');
+}
+function backToProcess(id){
+  var rec=findRec(id);if(!rec)return;
+  rec.status='received';rec.events.push({type:'unready',at:nowISO()});
+  saveDB();renderAdmin();toast(rec.code+' vuelto a proceso');
+}
+function resolvePending(id){
+  var r=findRec(id);if(!r)return;
+  var lp=lastPending(r);if(!lp)return;
+  r.events.push({type:'resolve',at:nowISO(),ref:lp.at});
+  saveDB();renderAdmin();
+  toast('Pendientes de '+r.code+' confirmados como entregados ✔','mint');
+}
+function rowObj(r){
+  var pk=evLast(r,'pickup');var pc=evLast(r,'check');var ready=evAt(r,'ready');
+  var estado=(r.status==='completed')?'ENTREGADO (CONFORME)':((r.status==='ready')?'LISTO':'EN PROCESO');
+  var lp=lastPending(r);
+  if(lp)estado+=' · PENDIENTE REP.';
+  return {'Código':r.code,'Estudiante':r.name,'Paquetes':r.packages,'Materiales':matsText(r),'Casilleros':lockersText(r)||'','Entrega':fmtDT(evAt(r,'delivery')),'Listo':ready?fmtDT(ready):'','Recojo':pk?fmtDT(pk.at):(pc?fmtDT(pc.at):''),'Resultado Recojo':pk?pk.result:(pc?'PENDIENTE':''),'Detalle Pendiente':(pc&&!pk)?(pc.note||''):'','Estado':estado};
+}
+function activityToday(r){
+  var t=dstr(new Date());
+  for(var i=0;i<r.events.length;i++){if(dstr(r.events[i].at)===t)return true;}
+  return false;
+}
+function excelFallback(daily,tKey){
+  var html='<html><head><meta charset="UTF-8"></head><body><h2>Reporte Diario '+tKey+' — Esterilización UCSM</h2><table border="1"><tr><th>Código</th><th>Estudiante</th><th>Paquetes</th><th>Materiales</th><th>Casilleros</th><th>Entrega</th><th>Listo</th><th>Recojo</th><th>Resultado</th><th>Estado</th></tr>';
+  for(var i=0;i<daily.length;i++){
+    var o=rowObj(daily[i]);
+    html+='<tr><td>'+esc(o['Código'])+'</td><td>'+esc(o['Estudiante'])+'</td><td>'+o['Paquetes']+'</td><td>'+esc(o['Materiales'])+'</td><td>'+esc(o['Casilleros'])+'</td><td>'+esc(o['Entrega'])+'</td><td>'+esc(o['Listo'])+'</td><td>'+esc(o['Recojo'])+'</td><td>'+esc(o['Resultado Recojo'])+'</td><td>'+esc(o['Estado'])+'</td></tr>';
+  }
+  html+='</table></body></html>';
+  var blob=new Blob(['\uFEFF'+html],{type:'application/vnd.ms-excel'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ReporteDiario_Esterilizacion_'+tKey+'.xls';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);toast('Reporte diario descargado ✔','mint');
+}
+function exportExcel(){
+  var tKey=dstr(new Date());
+  var daily=db.records.filter(activityToday);
+  var all=db.records.slice().sort(function(a,b){return evAt(b,'delivery').localeCompare(evAt(a,'delivery'));});
+  if(daily.length===0){toast('⚠️ Hoy aún no hay actividad; se descargará solo el historial','warn');}
+  try{
+    if(window.XLSX){
+      var wb=XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(daily.map(rowObj)),'Reporte Diario');
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(all.map(rowObj)),'Historial General');
+      XLSX.writeFile(wb,'ReporteDiario_Esterilizacion_'+tKey+'.xlsx');
+      toast('Excel descargado en tu explorador de archivos ✔','mint');
+      return;
+    }
+    excelFallback(daily,tKey);
+  }catch(e){excelFallback(daily,tKey);}
+}
+function exportCSV(){
+  var head=['Codigo','Estudiante','Paquetes','Materiales','Casilleros','FechaHora_Entrega','FechaHora_Listo','FechaHora_Recojo','Resultado_Recojo','Detalle_Pendiente','Estado'];
+  var lines=[head.join(';')];
+  var all=db.records.slice();
+  for(var i=0;i<all.length;i++){
+    var o=rowObj(all[i]);
+    var cell=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';};
+    lines.push([cell(o['Código']),cell(o['Estudiante']),cell(o['Paquetes']),cell(o['Materiales']),cell(o['Casilleros']),cell(o['Entrega']),cell(o['Listo']),cell(o['Recojo']),cell(o['Resultado Recojo']),cell(o['Detalle Pendiente']),cell(o['Estado'])].join(';'));
+  }
+  var blob=new Blob(['\uFEFF'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='historial_esterilizacion_ucsm.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);toast('CSV exportado ✔','mint');
+}
+function histHTML(){
+  var rows=db.records.slice().sort(function(a,b){return evAt(b,'delivery').localeCompare(evAt(a,'delivery'));});
+  var h='<div class="card"><div class="hist-top"><h3 class="m-title">📑 Historial general ('+rows.length+' registros · retención 6 meses)</h3>'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-excel btn-sm" onclick="exportExcel()">📗 Excel · Reporte diario</button>'+
+  '<button class="btn btn-ghost btn-sm" onclick="exportCSV()">CSV</button></div></div>';
+  h+='<div class="table-wrap"><table><thead><tr><th>Código</th><th>Estudiante</th><th>Paq.</th><th>Materiales</th><th>Casillero(s)</th><th>🕒 Entrega</th><th>🕒 Listo</th><th>🕒 Recojo</th><th>Estado</th></tr></thead><tbody>';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    var o=rowObj(r);
+    var pk=evLast(r,'pickup');var pc=evLast(r,'check');var ready=evAt(r,'ready');
+    h+='<tr><td><b>'+r.code+'</b></td><td>'+esc(r.name)+'</td><td>'+r.packages+'</td><td>'+esc(matsText(r))+'</td><td>'+esc(lockersText(r)||'—')+'</td><td>'+fmtDT(evAt(r,'delivery'))+'</td><td>'+(ready?fmtDT(ready):'—')+'</td><td>'+(pk?fmtDT(pk.at):(pc?fmtDT(pc.at)+' (PEND.)':'—'))+'</td><td>'+esc(o['Estado'])+'</td></tr>';
+  }
+  h+='</tbody></table></div></div>';return h;
+}
+function renderAdmin(){
+  var area=$id('viewAdmin');
+  if(!area)return;
+  if(!adminOk){
+    area.innerHTML=pinHTML();
+    var pi=$id('pinInput');
+    if(pi){pi.addEventListener('keydown',function(e){if(e.key==='Enter')adminLogin();});}
+    return;
+  }
+  var h='<div class="admin-top"><div class="admin-tabs">'+
+    '<button class="atab'+(uiAdminTab==='cola'?' on':'')+'" onclick="switchAdminTab(\'cola\')">🧺 Cola activa</button>'+
+    '<button class="atab'+(uiAdminTab==='lockers'?' on':'')+'" onclick="switchAdminTab(\'lockers\')">🗄️ Casilleros A–E</button>'+
+    '<button class="atab'+(uiAdminTab==='hist'?' on':'')+'" onclick="switchAdminTab(\'hist\')">📑 Historial</button></div>'+
+    '<div class="admin-actions"><button class="btn btn-excel btn-sm" onclick="exportExcel()">📗 Excel</button>'+
+    '<button class="btn btn-ghost btn-sm" onclick="openChangePin()">🔑 PIN</button>'+
+    '<button class="btn btn-outline btn-sm" onclick="adminLogout()">🚪 Salir</button></div></div>';
+  h+=statsHTML();
+  if(uiAdminTab==='cola'){h+=queueHTML();}
+  else if(uiAdminTab==='lockers'){h+=lockersHTML();}
+  else{h+=histHTML();}
+  area.innerHTML=h;
+}
+function openChangePin(){
+  openModal('<h3 class="m-title">🔑 Cambiar PIN del administrador</h3>'+
+  '<div class="field" style="margin-top:10px"><label>Nuevo PIN (4 a 8 dígitos)</label><input id="newPin1" type="password" class="input" inputmode="numeric" maxlength="8"></div>'+
+  '<div class="field"><label>Repetir nuevo PIN</label><input id="newPin2" type="password" class="input" inputmode="numeric" maxlength="8"></div>'+
+  '<div class="m-btns"><button class="btn btn-primary" onclick="savePin()">💾 Guardar nuevo PIN</button>'+
+  '<button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div>');
+}
+function savePin(){
+  var a=$id('newPin1').value.trim(),b=$id('newPin2').value.trim();
+  if(!/^\d{4,8}$/.test(a)){toast('⚠️ El PIN debe tener de 4 a 8 dígitos','warn');return;}
+  if(a!==b){toast('⚠️ Los PIN no coinciden','warn');return;}
+  db.pin=a;saveDB();closeModal();toast('PIN actualizado y guardado de forma permanente ✔','mint');
+}
+function seedDemo(){
+  var H=3600000,now=Date.now();
+  db.usedCodes=['K7Q2M','T5XW9','B3N8C','Z9R4H'];
+  db.records=[
+    {id:uid(),code:'K7Q2M',name:'María Quispe Huanca',packages:4,materials:['Cubetas','Espejos'],other:'',lockers:['A3 - II','A4 - I'],status:'received',
+     events:[{type:'delivery',at:new Date(now-3*H).toISOString()},{type:'locker',at:new Date(now-2.8*H).toISOString(),locker:'A3 - II'},{type:'locker',at:new Date(now-2.7*H).toISOString(),locker:'A4 - I'}]},
+    {id:uid(),code:'T5XW9',name:'Jorge Salas Medina',packages:1,materials:['Material de Cirugía'],other:'',lockers:['B7 - I'],status:'ready',
+     events:[{type:'delivery',at:new Date(now-6*H).toISOString()},{type:'locker',at:new Date(now-5.5*H).toISOString(),locker:'B7 - I'},{type:'ready',at:new Date(now-1*H).toISOString()}]},
+    {id:uid(),code:'B3N8C',name:'Diego Torres Nina',packages:2,materials:['Curetas','Botadores'],other:'',lockers:['D5 - I'],status:'ready',
+     events:[{type:'delivery',at:new Date(now-5*H).toISOString()},{type:'locker',at:new Date(now-4.9*H).toISOString(),locker:'D5 - I'},{type:'ready',at:new Date(now-2*H).toISOString()},{type:'check',result:'PENDIENTE',note:'Falta 1 paquete: botadores y curetas.',at:new Date(now-1.5*H).toISOString()}]},
+    {id:uid(),code:'Z9R4H',name:'Lucía Ramos Paredes',packages:3,materials:['Fórceps','Otros'],other:'Cubetas de impresión',lockers:['C2 - I'],status:'completed',
+     events:[{type:'delivery',at:new Date(now-26*H).toISOString()},{type:'locker',at:new Date(now-25*H).toISOString(),locker:'C2 - I'},{type:'ready',at:new Date(now-25*H).toISOString()},{type:'pickup',result:'CONFORME',at:new Date(now-24*H).toISOString()}]}
+  ];
+  saveDB();renderAdmin();toast('Datos de demostración cargados ✔','mint');
+}
+
+function initApp(){
+  $id('hdrLogo').src=LOGO_URL;
+  purgeOld();
+  renderChips();
+  $id('chipsBox').addEventListener('click',chipClick);
+  $id('pkgCount').addEventListener('change',function(){var i=$id('pkgCount');var v=parseInt(i.value,10);if(isNaN(v))v=1;i.value=Math.min(60,Math.max(1,v));});
+  $id('pickSearch').addEventListener('keydown',function(e){if(e.key==='Enter')searchPickup();});
+  $id('overlay').addEventListener('click',function(e){if(e.target.id==='overlay')closeModal();});
+  window.addEventListener('beforeunload',function(){saveDB();});
+  window.addEventListener('pagehide',function(){saveDB();});
+  tickClock();setInterval(tickClock,1000);
+  switchRole('student');
+}
+initApp();
+</script>
+</body>
+</html>
