@@ -22,8 +22,9 @@
   --shadow:0 8px 24px rgba(90,54,153,.12);
 }
 *{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
 body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--plomo);min-height:100vh;
-  background-image:radial-gradient(circle at 8% 12%, rgba(47,191,155,.08), transparent 32%),radial-gradient(circle at 92% 20%, rgba(91,198,234,.10), transparent 34%),radial-gradient(circle at 50% 95%, rgba(122,79,192,.07), transparent 40%);}
+background-image:radial-gradient(circle at 8% 12%,rgba(47,191,155,.08),transparent 32%),radial-gradient(circle at 92% 20%,rgba(91,198,234,.10),transparent 34%),radial-gradient(circle at 50% 95%,rgba(122,79,192,.07),transparent 40%)}
 button{font-family:inherit}
 .app-header{background:linear-gradient(135deg,var(--purple-deep),var(--purple) 55%,#9A6FE0);color:#fff;padding:18px 16px 46px}
 .header-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px}
@@ -50,11 +51,10 @@ main{max-width:1080px;margin:18px auto 40px;padding:0 16px}
 .field{margin-bottom:15px}
 .field>label{font-size:.78rem;font-weight:600;display:block;margin-bottom:7px}
 .req{color:var(--danger)}
-.input{width:100%;border:2px solid #E4E0F0;border-radius:12px;padding:12px;font:inherit;font-size:.9rem;background:#FDFCFF;transition:border-color .2s, box-shadow .2s}
+.input{width:100%;border:2px solid #E4E0F0;border-radius:12px;padding:12px;font:inherit;font-size:.9rem;background:#FDFCFF;transition:border-color .2s,box-shadow .2s}
 .input:focus{border-color:var(--purple);outline:none;box-shadow:0 0 0 3px rgba(122,79,192,.15)}
 .stepper{display:flex;gap:8px;align-items:center}
 .step-btn{width:46px;height:46px;min-width:46px;border:none;border-radius:12px;background:var(--purple-soft);color:var(--purple-deep);font-size:1.25rem;font-weight:700;cursor:pointer}
-.step-btn:active{transform:scale(.94)}
 .stepper .input{text-align:center;font-weight:700;font-size:1.05rem}
 .chips-label{font-size:.68rem;font-weight:700;color:var(--purple-deep);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -63,7 +63,7 @@ main{max-width:1080px;margin:18px auto 40px;padding:0 16px}
 .chip.pack.on{background:var(--sky);border-color:var(--sky);color:#085A75}
 .other-wrap{display:none;margin-top:10px;background:var(--mint-soft);border:1.5px dashed var(--mint);border-radius:12px;padding:12px}
 .other-wrap label{font-size:.75rem;font-weight:600;display:block;margin-bottom:6px;color:#0E8A6D}
-.btn{border:none;border-radius:12px;padding:12px 16px;font-size:.88rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s, box-shadow .15s;width:100%}
+.btn{border:none;border-radius:12px;padding:12px 16px;font-size:.88rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,box-shadow .15s;width:100%}
 .btn:active{transform:scale(.97)}
 .btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple-deep));color:#fff;box-shadow:0 6px 16px rgba(90,54,153,.35)}
 .btn-mint{background:linear-gradient(135deg,#3AD6B0,var(--mint));color:#fff;box-shadow:0 5px 14px rgba(47,191,155,.35)}
@@ -91,7 +91,7 @@ main{max-width:1080px;margin:18px auto 40px;padding:0 16px}
 .locker-tag{background:var(--purple);color:#fff;border-radius:8px;padding:2px 9px;font-weight:700}
 .dim{color:#9aa1ad}
 .rec-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-@media(max-width:430px){.rec-actions{grid-template-columns:1fr}}
+@media(max-width:430px){.rec-actions{grid-template-columns:1fr}.search-row{flex-direction:column}.search-row .btn{width:100%}}
 .wait-note{background:var(--sky-soft);border:1.5px dashed var(--sky);color:#085A75;border-radius:12px;padding:10px;font-size:.76rem;margin-top:10px;text-align:center;font-weight:600}
 .pend-note{background:var(--amber-soft);border:1.5px dashed var(--amber);color:#8a5a10;border-radius:12px;padding:10px;font-size:.74rem;margin-top:8px}
 .my-lockers{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
@@ -127,8 +127,7 @@ main{max-width:1080px;margin:18px auto 40px;padding:0 16px}
 .locker-letter{font-weight:700;color:var(--purple-deep);font-size:.82rem;display:flex;align-items:center;justify-content:center}
 .locker-cell{display:flex;flex-direction:column;gap:3px}
 .lc-code{font-size:.6rem;font-weight:700;color:var(--plomo);text-align:center}
-.locker{border-radius:7px;text-align:center;font-size:.62rem;font-weight:700;padding:6px 0;cursor:pointer;border:2px solid transparent;transition:transform .1s}
-.locker:active{transform:scale(.9)}
+.locker{border-radius:7px;text-align:center;font-size:.62rem;font-weight:700;padding:6px 0;cursor:pointer;border:2px solid transparent}
 .locker.free{background:var(--green-soft);color:#177A3D;border-color:var(--green)}
 .locker.used{background:var(--red-soft);color:#A31717;border-color:var(--red)}
 .locker.mine{box-shadow:0 0 0 3px var(--amber-soft);border-color:var(--amber)}
@@ -136,6 +135,12 @@ main{max-width:1080px;margin:18px auto 40px;padding:0 16px}
 @media(max-width:640px){.locker-row{grid-template-columns:repeat(6,minmax(0,1fr))}.locker-letter{grid-column:1/-1;justify-content:flex-start;margin-top:6px}}
 .hist-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .hist-top .btn{width:auto}
+.hist-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto auto;gap:8px;margin:10px 0 14px;align-items:end}
+.hist-filters .field{margin:0}
+.hist-filters label{font-size:.68rem;font-weight:700;color:#6b7280;margin-bottom:5px;display:block}
+.hist-filters .btn{width:auto;white-space:nowrap}
+@media(max-width:820px){.hist-filters{grid-template-columns:1fr 1fr}.hist-filters .wide{grid-column:1/-1}}
+@media(max-width:520px){.hist-filters{grid-template-columns:1fr}.hist-filters .wide{grid-column:auto}.hist-filters .btn{width:100%}}
 .table-wrap{overflow:auto;border-radius:12px;border:1px solid #ECE8F5}
 table{border-collapse:collapse;font-size:.72rem;min-width:860px;width:100%}
 th{background:var(--purple-deep);color:#fff;padding:10px 8px;text-align:left;font-weight:600;white-space:nowrap}
@@ -148,11 +153,10 @@ tbody tr:nth-child(even) td{background:#FAF9FD}
 .m-title{font-size:.98rem;font-weight:700;color:var(--purple-deep);margin-bottom:8px}
 .m-rows{margin:10px 0}
 .trow{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px dashed #E5E1F0;font-size:.8rem}
-.trow span{color:#6b7280}
-.trow b{text-align:right}
+.trow span{color:#6b7280}.trow b{text-align:right}
 .m-btns{display:grid;gap:8px;margin-top:14px}
 .ticket{text-align:center}
-.ticket-logo{width:76px;height:76px;border-radius:50%;margin:0 auto 6px;display:block}
+.ticket-logo{width:76px;height:76px;border-radius:50%;margin:0 auto 6px;display:block;object-fit:cover}
 .ticket h3{color:var(--purple-deep);font-size:1rem}
 .ticket-code{font-size:1.9rem;font-weight:700;color:var(--purple-deep);letter-spacing:4px;background:var(--purple-soft);border-radius:12px;padding:8px;margin:10px 0 4px;user-select:all}
 .ticket-note{font-size:.74rem;color:#6b7280;margin:6px 0}
@@ -163,13 +167,13 @@ tbody tr:nth-child(even) td{background:#FAF9FD}
 #toast.warn{background:var(--amber);color:#4d3205}
 #toast.mint{background:var(--mint)}
 .app-footer{text-align:center;padding:10px 16px 26px;font-size:.7rem;color:#8a90a0}
+.cloud-note{display:inline-block;margin-top:4px;color:#0E8A6D;font-weight:600}
 </style>
 </head>
 <body>
-
 <header class="app-header">
   <div class="header-inner">
-    <div class="logo-wrap"><img id="hdrLogo" alt="Escudo Facultad de Odontología U.C.S.M." src=""></div>
+    <div class="logo-wrap"><img id="hdrLogo" alt="Escudo Facultad de Odontología U.C.S.M."></div>
     <div class="titles">
       <h1>Central de Esterilización</h1>
       <p>Facultad de Odontología · U.C.S.M. — Arequipa, Perú</p>
@@ -177,19 +181,16 @@ tbody tr:nth-child(even) td{background:#FAF9FD}
     <div class="clock" id="clockBox">—</div>
   </div>
 </header>
-
 <div class="role-switch">
   <button id="roleStudentBtn" class="role-btn on" onclick="switchRole('student')">🎓 ESTUDIANTE</button>
   <button id="roleAdminBtn" class="role-btn" onclick="switchRole('admin')">🛠️ Admin</button>
 </div>
-
 <main>
   <section id="viewStudent">
     <div class="subtabs">
       <button id="stuTabEntrega" class="stab on" onclick="switchStudentTab('entrega')">📥 Entrega de paquetes</button>
       <button id="stuTabRecojo" class="stab" onclick="switchStudentTab('recojo')">📤 Recojo de paquetes</button>
     </div>
-
     <div id="paneEntrega">
       <div class="card form-card">
         <h2 class="card-title">Registro de entrega de instrumentales</h2>
@@ -217,7 +218,6 @@ tbody tr:nth-child(even) td{background:#FAF9FD}
         <button class="btn btn-primary btn-big" onclick="submitDelivery()">✅ ENTREGADO — registrar fecha y hora</button>
       </div>
     </div>
-
     <div id="paneRecojo" hidden>
       <div class="card form-card">
         <h2 class="card-title">Recojo de instrumentales esterilizados</h2>
@@ -230,564 +230,486 @@ tbody tr:nth-child(even) td{background:#FAF9FD}
       </div>
     </div>
   </section>
-
   <section id="viewAdmin" hidden></section>
 </main>
-
 <footer class="app-footer">
-  Área de Esterilización · Facultad de Odontología U.C.S.M. — Arequipa · Desde 1965<br>
-  Los datos se almacenan de forma permanente en este dispositivo (retención mínima: 6 meses).
+Área de Esterilización · Facultad de Odontología U.C.S.M. — Arequipa · Desde 1965<br>
+<span class="cloud-note">☁️ Los datos se almacenan en la nube y se sincronizan entre dispositivos.</span>
 </footer>
-
 <div class="overlay" id="overlay"><div class="modal" id="modalBody"></div></div>
 <div id="toast"></div>
-
 <script>
-var LOGO_URL='https://image.qwenlm.ai/public_source/df6c5299-c57b-4021-a62f-467f4cc6b411/1a241d1ac-bdac-46a5-a805-3fd7e88f93d6.png';
-var LS_KEY='ucsm_esteril_v1';
-var WN_KEY='UCSMEST:';
-var DEFAULT_PIN='78907890';
-var LOCKER_ROWS=['A','B','C','D','E'];
-var LOCKER_COLS=[1,2,3,4,5,6,7,8,9,10,11,12];
-var LOCKER_SLOTS=['I','II'];
-var MAX_LOCKERS=3;
-var MATS_MAIN=['Trípodes','Curetas','Botadores','Fórceps','Algodoneras','Abre bocas','Cubetas','Espejos'];
-var MATS_PACKS=['Material de Endodoncia','Material de Cirugía','Material de Cariología','Material de Implantes'];
-
-var db=loadDB();
-var selMats=new Set();
-var adminOk=(sessGet('ucsm_admin_ok')==='1');
-var uiAdminTab='cola';
-var lockerTargetId=null;
-var lastSearch='';
-var toastTimer=null;
-
-function $id(i){return document.getElementById(i);}
-function nowISO(){return new Date().toISOString();}
-function uid(){return 'r'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-function fmtDT(iso){if(!iso)return '—';var d=new Date(iso);return d.toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});}
-function dstr(x){var d=(x instanceof Date)?x:(x?new Date(x):null);if(!d||isNaN(d.getTime()))return '';return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-function sessGet(k){try{return window.sessionStorage.getItem(k);}catch(e){return null;}}
-function sessSet(k,v){try{window.sessionStorage.setItem(k,v);}catch(e){}}
-function sessRem(k){try{window.sessionStorage.removeItem(k);}catch(e){}}
-function readLS(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
-function readSS(k){try{return window.sessionStorage.getItem(k);}catch(e){return null;}}
-function tryParse(s){if(!s)return null;try{var d=JSON.parse(s);return (d&&Array.isArray(d.records))?d:null;}catch(e){return null;}}
-function loadDB(){
-  var d=tryParse(readLS(LS_KEY))||tryParse(readLS(LS_KEY+'_bak'))||tryParse(readSS(LS_KEY));
-  if(!d){
-    var wn='';try{wn=window.name||'';}catch(e){}
-    if(wn.indexOf(WN_KEY)===0)d=tryParse(wn.slice(WN_KEY.length));
-  }
-  if(d){
-    d.pin=d.pin||DEFAULT_PIN;
-    if(d.pin==='1234')d.pin=DEFAULT_PIN;
-    d.usedCodes=d.usedCodes||[];
-    for(var i=0;i<d.records.length;i++){
-      var r=d.records[i];
-      if(!Array.isArray(r.lockers)){r.lockers=(r.locker&&typeof r.locker==='string')?[r.locker]:[];}
-      delete r.locker;
-    }
-    return d;
-  }
-  return {records:[],pin:DEFAULT_PIN,usedCodes:[]};
+const LOGO_URL="data:image/jpeg;base64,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";
+const CLOUD_API="https://smizdwogscznptgacyor.supabase.co/functions/v1/esterilizacion-cloud";
+const LOCKER_ROWS=['A','B','C','D','E'];
+const LOCKER_COLS=[1,2,3,4,5,6,7,8,9,10,11,12];
+const LOCKER_SLOTS=['I','II'];
+const MAX_LOCKERS=3;
+const MATS_MAIN=['Trípodes','Curetas','Botadores','Fórceps','Algodoneras','Abre bocas','Cubetas','Espejos'];
+const MATS_PACKS=['Material de Endodoncia','Material de Cirugía','Material de Cariología','Material de Implantes'];
+let db={records:[]};
+let selMats=new Set();
+let adminOk=false;
+let adminToken='';
+let uiAdminTab='cola';
+let lockerTargetId=null;
+let lastSearch='';
+let toastTimer=null;
+let histFilter={q:'',status:'all',from:'',to:''};
+let deliveredFilter={q:'',from:'',to:''};
+try{adminToken=sessionStorage.getItem('ucsm_admin_token')||'';}catch(e){}
+function $id(i){return document.getElementById(i)}
+function nowISO(){return new Date().toISOString()}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtDT(iso){if(!iso)return '—';let d=new Date(iso);return d.toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'})}
+function dstr(x){let d=x instanceof Date?x:new Date(x);if(isNaN(d.getTime()))return '';return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function evAt(rec,type){let e=(rec.events||[]).find(x=>x.type===type);return e?e.at:null}
+function evLast(rec,type){let a=(rec.events||[]).filter(x=>x.type===type);return a.length?a[a.length-1]:null}
+function lastPending(r){let pc=evLast(r,'check');if(!pc)return null;let rs=evLast(r,'resolve');if(rs&&rs.ref===pc.at)return null;return pc}
+function findRec(id){return db.records.find(r=>r.id===id)}
+function lockersText(r){return (r.lockers||[]).length?r.lockers.join(', '):null}
+function matsText(r){let t=(r.materials||[]).join(', ');if(r.other)t+=' (Otros: '+r.other+')';return t}
+function toast(msg,type){let t=$id('toast');t.textContent=msg;t.className='show'+(type?' '+type:'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className='',2800)}
+function openModal(html){$id('modalBody').innerHTML=html;$id('overlay').classList.add('show')}
+function closeModal(){$id('overlay').classList.remove('show')}
+function trow(l,v){return '<div class="trow"><span>'+l+'</span><b>'+v+'</b></div>'}
+async function cloud(action,payload={}){
+  const r=await fetch(CLOUD_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,action})});
+  let j={};
+  try{j=await r.json()}catch(e){}
+  if(!r.ok||j.ok===false)throw new Error(j.error||('Error '+r.status));
+  return j.data;
 }
-function saveDB(){
-  var s=JSON.stringify(db);
-  try{window.localStorage.setItem(LS_KEY,s);window.localStorage.setItem(LS_KEY+'_bak',s);}catch(e){}
-  try{window.sessionStorage.setItem(LS_KEY,s);}catch(e){}
-  try{window.name=WN_KEY+s;}catch(e){}
+function upsertLocal(rec){
+  const i=db.records.findIndex(x=>x.id===rec.id);
+  if(i>=0)db.records[i]=rec;else db.records.unshift(rec);
 }
-function purgeOld(){
-  var cutoff=Date.now()-180*86400000;
-  var before=db.records.length;
-  db.records=db.records.filter(function(r){
-    if(r.status==='completed'){var at=evAt(r,'delivery');if(at&&new Date(at).getTime()<cutoff)return false;}
-    return true;
-  });
-  if(db.records.length!==before)saveDB();
+function tickClock(){
+  let d=new Date();
+  $id('clockBox').innerHTML='<strong>'+d.toLocaleDateString('es-PE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})+'</strong>'+d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 }
-function findRec(id){return db.records.find(function(r){return r.id===id;});}
-function evAt(rec,type){var e=rec.events.find(function(x){return x.type===type;});return e?e.at:null;}
-function evLast(rec,type){var a=rec.events.filter(function(x){return x.type===type;});return a.length?a[a.length-1]:null;}
-function lastPending(r){var pc=evLast(r,'check');if(!pc)return null;var rs=evLast(r,'resolve');if(rs&&rs.ref===pc.at)return null;return pc;}
-function lockerMap(){
-  var m={};
-  for(var i=0;i<db.records.length;i++){
-    var r=db.records[i];
-    if(r.status==='completed')continue;
-    for(var j=0;j<r.lockers.length;j++){m[r.lockers[j]]=r;}
-  }
-  return m;
-}
-function lockersText(r){return r.lockers.length?r.lockers.join(', '):null;}
-function matsText(r){var t=r.materials.join(', ');if(r.other)t+=' (Otros: '+r.other+')';return t;}
-function toast(msg,type){var t=$id('toast');t.textContent=msg;t.className='show'+(type?' '+type:'');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className='';},2600);}
-function openModal(html){$id('modalBody').innerHTML=html;$id('overlay').classList.add('show');}
-function closeModal(){$id('overlay').classList.remove('show');}
-function trow(l,v){return '<div class="trow"><span>'+l+'</span><b>'+v+'</b></div>';}
-
-function genCode(){
-  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  db.usedCodes=db.usedCodes||[];
-  for(var a=0;a<600;a++){
-    var c='';
-    for(var i=0;i<5;i++){c+=chars.charAt(Math.floor(Math.random()*chars.length));}
-    var dup=db.usedCodes.indexOf(c)>=0;
-    if(!dup){for(var j=0;j<db.records.length;j++){if(db.records[j].code===c){dup=true;break;}}}
-    if(!dup){db.usedCodes.push(c);return c;}
-  }
-  var fb=Date.now().toString(36).slice(-5).toUpperCase();
-  db.usedCodes.push(fb);return fb;
-}
-
-function copyCode(txt){
-  function legacy(){
-    var ta=document.createElement('textarea');
-    ta.value=txt;ta.style.position='fixed';ta.style.left='-9999px';ta.style.opacity='0';
-    document.body.appendChild(ta);
-    ta.focus();ta.select();
-    var ok=false;
-    try{ok=document.execCommand('copy');}catch(e){ok=false;}
-    document.body.removeChild(ta);
-    if(ok){toast('Código '+txt+' copiado ✔','mint');}
-    else{toast('Tu código es: '+txt+' (selecciónalo y cópialo)');}
-  }
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){toast('Código '+txt+' copiado ✔','mint');},function(){legacy();});
-  }else{legacy();}
-}
-
-function tickClock(){var d=new Date();$id('clockBox').innerHTML='<strong>'+d.toLocaleDateString('es-PE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})+'</strong>'+d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
-
 function switchRole(role){
-  $id('viewStudent').hidden=(role!=='student');
-  $id('viewAdmin').hidden=(role!=='admin');
+  $id('viewStudent').hidden=role!=='student';
+  $id('viewAdmin').hidden=role!=='admin';
   $id('roleStudentBtn').classList.toggle('on',role==='student');
   $id('roleAdminBtn').classList.toggle('on',role==='admin');
-  if(role==='admin')renderAdmin();
+  if(role==='admin'){
+    if(adminToken)loadAdminData();
+    else{adminOk=false;renderAdmin()}
+  }
 }
 function switchStudentTab(t){
-  $id('paneEntrega').hidden=(t!=='entrega');
-  $id('paneRecojo').hidden=(t!=='recojo');
+  $id('paneEntrega').hidden=t!=='entrega';
+  $id('paneRecojo').hidden=t!=='recojo';
   $id('stuTabEntrega').classList.toggle('on',t==='entrega');
   $id('stuTabRecojo').classList.toggle('on',t==='recojo');
-  if(t==='recojo'&&!$id('pickResults').innerHTML)renderPickupResults(null);
 }
-function switchAdminTab(t){uiAdminTab=t;renderAdmin();}
-
+function switchAdminTab(t){uiAdminTab=t;renderAdmin()}
 function chipHTML(m,pack){
   return '<button type="button" class="chip'+(pack?' pack':'')+(selMats.has(m)?' on':'')+'" data-mat="'+esc(m)+'">'+(m==='Otros'?'✏️ ':'')+esc(m)+'</button>';
 }
 function renderChips(){
-  var html='<div class="chips-label">Instrumental</div><div class="chips">';
-  for(var i=0;i<MATS_MAIN.length;i++){html+=chipHTML(MATS_MAIN[i],false);}
-  html+='</div><div class="chips-label">Packs de material</div><div class="chips">';
-  for(var p=0;p<MATS_PACKS.length;p++){html+=chipHTML(MATS_PACKS[p],true);}
-  html+='</div><div class="chips-label">Otra opción</div><div class="chips">'+chipHTML('Otros',false)+'</div>';
-  $id('chipsBox').innerHTML=html;
+  let h='<div class="chips-label">Instrumental</div><div class="chips">';
+  MATS_MAIN.forEach(m=>h+=chipHTML(m,false));
+  h+='</div><div class="chips-label">Packs de material</div><div class="chips">';
+  MATS_PACKS.forEach(m=>h+=chipHTML(m,true));
+  h+='</div><div class="chips-label">Otra opción</div><div class="chips">'+chipHTML('Otros',false)+'</div>';
+  $id('chipsBox').innerHTML=h;
 }
 function chipClick(e){
-  var b=e.target.closest('.chip');if(!b)return;
-  var m=b.getAttribute('data-mat');
-  if(selMats.has(m)){selMats.delete(m);}else{selMats.add(m);}
+  let b=e.target.closest('.chip');if(!b)return;
+  let m=b.dataset.mat;
+  selMats.has(m)?selMats.delete(m):selMats.add(m);
   renderChips();
   $id('otherWrap').style.display=selMats.has('Otros')?'block':'none';
 }
-function adjustPkg(d){var i=$id('pkgCount');var v=parseInt(i.value,10);if(isNaN(v))v=1;v=Math.min(60,Math.max(1,v+d));i.value=v;}
-function submitDelivery(){
-  var name=$id('stuName').value.trim();
-  if(name.length<3){toast('⚠️ Ingresa tus nombres y apellidos (obligatorio)','warn');$id('stuName').focus();return;}
-  var pkg=parseInt($id('pkgCount').value,10);
-  if(isNaN(pkg)||pkg<1||pkg>60){toast('⚠️ El N° de paquetes debe estar entre 1 y 60','warn');return;}
-  if(selMats.size===0){toast('⚠️ Selecciona al menos un tipo de material','warn');return;}
-  var other=$id('otherInput').value.trim();
-  if(selMats.has('Otros')&&other.length<3){toast('⚠️ Describe los materiales de OTROS','warn');$id('otherInput').focus();return;}
-  var rec={id:uid(),code:genCode(),name:name,packages:pkg,materials:Array.from(selMats),other:other,lockers:[],status:'received',events:[{type:'delivery',at:nowISO()}]};
-  db.records.unshift(rec);saveDB();
-  $id('stuName').value='';$id('pkgCount').value=1;$id('otherInput').value='';
-  selMats.clear();renderChips();$id('otherWrap').style.display='none';
-  showTicket(rec);
+function adjustPkg(d){
+  let i=$id('pkgCount'),v=parseInt(i.value,10);if(isNaN(v))v=1;i.value=Math.min(60,Math.max(1,v+d));
+}
+async function submitDelivery(){
+  let name=$id('stuName').value.trim();
+  if(name.length<3){toast('⚠️ Ingresa tus nombres y apellidos (obligatorio)','warn');$id('stuName').focus();return}
+  let pkg=parseInt($id('pkgCount').value,10);
+  if(isNaN(pkg)||pkg<1||pkg>60){toast('⚠️ El N° de paquetes debe estar entre 1 y 60','warn');return}
+  if(selMats.size===0){toast('⚠️ Selecciona al menos un tipo de material','warn');return}
+  let other=$id('otherInput').value.trim();
+  if(selMats.has('Otros')&&other.length<3){toast('⚠️ Describe los materiales de OTROS','warn');return}
+  try{
+    let rec=await cloud('create_delivery',{name,packages:pkg,materials:Array.from(selMats),other});
+    upsertLocal(rec);
+    $id('stuName').value='';$id('pkgCount').value=1;$id('otherInput').value='';
+    selMats.clear();renderChips();$id('otherWrap').style.display='none';
+    showTicket(rec);
+  }catch(e){toast('⚠️ '+e.message,'warn')}
 }
 function showTicket(rec){
   openModal('<div class="ticket"><img class="ticket-logo" src="'+LOGO_URL+'" alt="logo">'+
   '<h3>¡Entrega registrada correctamente!</h3>'+
   '<div class="ticket-code">'+rec.code+'</div>'+
   '<p class="ticket-note">📌 Este código aleatorio es único y permanente hasta que recojas tu paquete. ¡Guárdalo!</p>'+
-  '<div class="ticket-rows">'+
-  trow('Estudiante',esc(rec.name))+
-  trow('N° de paquetes',rec.packages)+
-  trow('Materiales',esc(matsText(rec)))+
-  trow('🕒 Fecha y hora de ENTREGA',fmtDT(evAt(rec,'delivery')))+
-  '</div>'+
+  '<div class="ticket-rows">'+trow('Estudiante',esc(rec.name))+trow('N° de paquetes',rec.packages)+trow('Materiales',esc(matsText(rec)))+trow('🕒 Fecha y hora de ENTREGA',fmtDT(evAt(rec,'delivery')))+'</div>'+
   '<button class="btn btn-ghost" onclick="copyCode(\''+rec.code+'\')">📋 Copiar código</button>'+
   '<button class="btn btn-primary" onclick="closeModal()">Entendido</button></div>');
 }
-
-function doSearch(q){
-  var nq=norm(q);
-  return db.records.filter(function(r){return norm(r.name).indexOf(nq)>=0||norm(r.code).indexOf(nq)>=0;})
-    .sort(function(a,b){return evAt(b,'delivery').localeCompare(evAt(a,'delivery'));});
+function copyCode(txt){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast('Código '+txt+' copiado ✔','mint')).catch(()=>toast('Tu código es: '+txt))}
+  else toast('Tu código es: '+txt);
 }
-function searchPickup(){
-  var q=$id('pickSearch').value.trim();
-  if(!q){toast('⚠️ Ingresa tu código o tus nombres','warn');return;}
-  lastSearch=q;renderPickupResults(doSearch(q));
+async function searchPickup(){
+  let q=$id('pickSearch').value.trim();
+  if(!q){toast('⚠️ Ingresa tu código o tus nombres','warn');return}
+  lastSearch=q;
+  try{
+    let res=await cloud('search',{q});
+    db.records=res.slice();
+    renderPickupResults(res);
+  }catch(e){toast('⚠️ '+e.message,'warn')}
 }
-function refreshPickup(){if(lastSearch)renderPickupResults(doSearch(lastSearch));}
+async function refreshPickup(){if(lastSearch)await searchPickup()}
 function statusBadge(r){
   if(r.status==='completed')return '<span class="badge completed">✔ ENTREGADO</span>';
   if(r.status==='ready')return '<span class="badge ready">● LISTO PARA RECOJO</span>';
   return '<span class="badge received">● EN ESTERILIZACIÓN</span>';
 }
 function renderPickupResults(res){
-  var box=$id('pickResults');
-  if(!res||!res.length){box.innerHTML='<div class="card empty-card" style="margin-top:4px"><div class="empty-icon">🔎</div><h3 class="card-title">Sin resultados</h3><p class="card-sub">No se encontraron registros con ese dato. Verifica tu código o nombres.</p></div>';return;}
-  var html='';
-  for(var i=0;i<res.length;i++){
-    var r=res[i];
-    var ready=evAt(r,'ready');var pk=evLast(r,'pickup');var lp=lastPending(r);var lt=lockersText(r);
-    var h='<div class="rec-card"><div class="rec-head"><strong>'+r.code+'</strong><span class="badge-wrap">'+statusBadge(r)+'</span></div>';
+  let box=$id('pickResults');
+  if(!res||!res.length){box.innerHTML='<div class="card empty-card" style="margin-top:4px"><div class="empty-icon">🔎</div><h3 class="card-title">Sin resultados</h3><p class="card-sub">No se encontraron registros con ese dato. Verifica tu código o nombres.</p></div>';return}
+  let html='';
+  res.forEach(r=>{
+    let ready=evAt(r,'ready'),pk=evLast(r,'pickup'),lp=lastPending(r),lt=lockersText(r);
+    let h='<div class="rec-card"><div class="rec-head"><strong>'+r.code+'</strong><span class="badge-wrap">'+statusBadge(r)+'</span></div>';
     h+='<div class="rec-name">'+esc(r.name)+'</div>';
     h+='<div class="rec-meta">📦 '+r.packages+' paquete(s) · 🧰 '+esc(matsText(r))+'</div>';
     h+='<div class="rec-meta">🕒 Entrega: <b>'+fmtDT(evAt(r,'delivery'))+'</b></div>';
     if(lt)h+='<div class="rec-meta">🗄️ Casillero(s): <b class="locker-tag">'+esc(lt)+'</b></div>';
     if(ready)h+='<div class="rec-meta">✅ Esterilizado (listo): <b>'+fmtDT(ready)+'</b></div>';
-    if(r.status==='received'){
-      h+='<div class="wait-note">♨️ Tu paquete aún se encuentra en ESTERILIZACIÓN.<br>Cuando el área lo marque como LISTO, aquí aparecerán los botones CONFORME / PENDIENTE.</div>';
-    }else if(r.status==='ready'){
-      if(lp){h+='<div class="pend-note">⚠️ Reportaste PENDIENTE el '+fmtDT(lp.at)+(lp.note?': “'+esc(lp.note)+'”':'.')+'<br>El área ya fue notificada.</div>';}
-      h+='<div class="rec-actions">'+
-      '<button class="btn btn-mint" onclick="pickupConforme(\''+r.id+'\')">✔ CONFORME</button>'+
-      '<button class="btn btn-amber" onclick="pickupPendiente(\''+r.id+'\')">⏳ PENDIENTE</button></div>';
+    if(r.status==='received')h+='<div class="wait-note">♨️ Tu paquete aún se encuentra en ESTERILIZACIÓN.<br>Cuando el área lo marque como LISTO, aquí aparecerán los botones CONFORME / PENDIENTE.</div>';
+    else if(r.status==='ready'){
+      if(lp)h+='<div class="pend-note">⚠️ Reportaste PENDIENTE el '+fmtDT(lp.at)+(lp.note?': “'+esc(lp.note)+'”':'.')+'<br>El área ya fue notificada.</div>';
+      h+='<div class="rec-actions"><button class="btn btn-mint" onclick="pickupConforme(\''+r.id+'\')">✔ CONFORME</button><button class="btn btn-amber" onclick="pickupPendiente(\''+r.id+'\')">⏳ PENDIENTE</button></div>';
     }else{
-      h+='<div style="text-align:center"><div class="stamp stamp-sm">✔ ENTREGADO</div>'+
-      (pk?'<div class="rec-meta">🕒 Recojo: <b>'+fmtDT(pk.at)+'</b></div>':'')+'</div>';
+      h+='<div style="text-align:center"><div class="stamp stamp-sm">✔ ENTREGADO</div>'+(pk?'<div class="rec-meta">🕒 Recojo: <b>'+fmtDT(pk.at)+'</b></div>':'')+'</div>';
     }
-    h+='</div>';
-    html+=h;
-  }
+    html+=h+'</div>';
+  });
   box.innerHTML=html;
 }
-function pickupConforme(id){
-  var r=findRec(id);if(!r)return;
-  var at=nowISO();
-  r.events.push({type:'pickup',result:'CONFORME',at:at});
-  r.status='completed';saveDB();
-  openModal('<div class="ticket"><img class="ticket-logo" src="'+LOGO_URL+'" alt="logo">'+
-  '<h3>Recojo CONFORME registrado</h3>'+
-  '<div class="stamp">✔ ENTREGADO</div>'+
-  '<div class="ticket-rows">'+
-  trow('Estudiante',esc(r.name))+trow('Código',r.code)+
-  trow('🕒 Fecha y hora de RECOJO',fmtDT(at))+trow('Resultado','CONFORME ✔')+'</div>'+
-  '<p class="ticket-note">Tu paquete te fue entregado con éxito. Gracias por confirmar.</p>'+
-  '<button class="btn btn-primary" onclick="closeModal()">Cerrar</button></div>');
-  refreshPickup();
+async function pickupConforme(id){
+  let r=findRec(id);if(!r)return;
+  try{
+    let rec=await cloud('pickup_conforme',{id:r.id,code:r.code});
+    upsertLocal(rec);let pk=evLast(rec,'pickup');
+    openModal('<div class="ticket"><img class="ticket-logo" src="'+LOGO_URL+'" alt="logo"><h3>Recojo CONFORME registrado</h3><div class="stamp">✔ ENTREGADO</div><div class="ticket-rows">'+trow('Estudiante',esc(rec.name))+trow('Código',rec.code)+trow('🕒 Fecha y hora de RECOJO',fmtDT(pk?pk.at:nowISO()))+trow('Resultado','CONFORME ✔')+'</div><p class="ticket-note">Tu paquete te fue entregado con éxito. Gracias por confirmar.</p><button class="btn btn-primary" onclick="closeModal()">Cerrar</button></div>');
+    refreshPickup();
+  }catch(e){toast('⚠️ '+e.message,'warn')}
 }
 function pickupPendiente(id){
-  var r=findRec(id);if(!r)return;
-  openModal('<div class="ticket"><img class="ticket-logo" src="'+LOGO_URL+'" alt="logo">'+
-  '<h3>Reporte de material PENDIENTE</h3>'+
-  '<p class="ticket-note">Código: <b>'+r.code+'</b> · Indica cuántos paquetes o qué materiales están pendientes por esterilizar (o cualquier detalle adicional). Se registrará la fecha y hora automáticamente.</p>'+
-  '<div class="field" style="text-align:left"><label for="pendNote">✏️ Detalle de pendientes (opcional pero recomendado)</label>'+
-  '<textarea id="pendNote" class="input" rows="3" placeholder="Ej.: Tengo 2 paquetes pendientes: curetas y bandejas…"></textarea></div>'+
-  '<div class="m-btns"><button class="btn btn-amber" onclick="confirmPendiente(\''+r.id+'\')">⏳ REGISTRAR PENDIENTE</button>'+
-  '<button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div></div>');
+  let r=findRec(id);if(!r)return;
+  openModal('<div class="ticket"><img class="ticket-logo" src="'+LOGO_URL+'" alt="logo"><h3>Reporte de material PENDIENTE</h3><p class="ticket-note">Código: <b>'+r.code+'</b> · Indica cuántos paquetes o qué materiales están pendientes por esterilizar.</p><div class="field" style="text-align:left"><label for="pendNote">✏️ Detalle de pendientes</label><textarea id="pendNote" class="input" rows="3" placeholder="Ej.: Tengo 2 paquetes pendientes: curetas y bandejas…"></textarea></div><div class="m-btns"><button class="btn btn-amber" onclick="confirmPendiente(\''+r.id+'\')">⏳ REGISTRAR PENDIENTE</button><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div></div>');
 }
-function confirmPendiente(id){
-  var r=findRec(id);if(!r)return;
-  var note=($id('pendNote').value||'').trim();
-  var at=nowISO();
-  r.events.push({type:'check',result:'PENDIENTE',note:note,at:at});saveDB();
-  openModal('<div class="ticket"><img class="ticket-logo" src="'+LOGO_URL+'" alt="logo"><h3>Reporte PENDIENTE registrado</h3>'+
-  '<div class="ticket-code">'+r.code+'</div><div class="ticket-rows">'+
-  trow('Estudiante',esc(r.name))+trow('🕒 Fecha y hora del reporte',fmtDT(at))+trow('Resultado','PENDIENTE ⏳')+
-  (note?trow('📝 Detalle',esc(note)):'')+'</div>'+
-  '<p class="ticket-note">El área de esterilización ya fue notificada de tus pendientes.</p>'+
-  '<button class="btn btn-primary" onclick="closeModal()">Cerrar</button></div>');
-  refreshPickup();
+async function confirmPendiente(id){
+  let r=findRec(id);if(!r)return;
+  let note=($id('pendNote').value||'').trim();
+  try{
+    let rec=await cloud('pickup_pending',{id:r.id,code:r.code,note});
+    upsertLocal(rec);let pc=evLast(rec,'check');
+    openModal('<div class="ticket"><img class="ticket-logo" src="'+LOGO_URL+'" alt="logo"><h3>Reporte PENDIENTE registrado</h3><div class="ticket-code">'+rec.code+'</div><div class="ticket-rows">'+trow('Estudiante',esc(rec.name))+trow('🕒 Fecha y hora del reporte',fmtDT(pc?pc.at:nowISO()))+trow('Resultado','PENDIENTE ⏳')+(note?trow('📝 Detalle',esc(note)):'')+'</div><p class="ticket-note">El área de esterilización ya fue notificada de tus pendientes.</p><button class="btn btn-primary" onclick="closeModal()">Cerrar</button></div>');
+    refreshPickup();
+  }catch(e){toast('⚠️ '+e.message,'warn')}
 }
-
 function pinHTML(){
-  return '<div class="card pin-card"><div class="pin-icon">🔐</div><h3 class="card-title">Acceso del responsable</h3>'+
-  '<p class="card-sub">Área exclusiva del personal encargado.</p>'+
-  '<input id="pinInput" type="password" class="input" placeholder="PIN de acceso" inputmode="numeric" maxlength="8">'+
-  '<button class="btn btn-primary" onclick="adminLogin()">🔓 INGRESAR</button></div>';
+  return '<div class="card pin-card"><div class="pin-icon">🔐</div><h3 class="card-title">Acceso del responsable</h3><p class="card-sub">Área exclusiva del personal encargado.</p><input id="pinInput" type="password" class="input" placeholder="PIN de acceso" inputmode="numeric" maxlength="8"><button class="btn btn-primary" onclick="adminLogin()">🔓 INGRESAR</button></div>';
 }
-function adminLogin(){
-  var v=$id('pinInput').value.trim();
-  if(v===db.pin){adminOk=true;sessSet('ucsm_admin_ok','1');renderAdmin();toast('Bienvenido, administrador ✔','mint');}
-  else{toast('⚠️ PIN incorrecto','warn');}
+async function adminLogin(){
+  let v=$id('pinInput').value.trim();
+  try{
+    let s=await cloud('admin_login',{pin:v});
+    adminToken=s.token;try{sessionStorage.setItem('ucsm_admin_token',adminToken)}catch(e){}
+    await loadAdminData();toast('Bienvenido, administrador ✔','mint');
+  }catch(e){toast(e.message==='PIN_INCORRECT'?'⚠️ PIN incorrecto':'⚠️ '+e.message,'warn')}
 }
-function adminLogout(){adminOk=false;sessRem('ucsm_admin_ok');renderAdmin();}
-function statCard(icon,lbl,num,cls){return '<div class="stat '+cls+'"><div class="num">'+icon+' '+num+'</div><div class="lbl">'+lbl+'</div></div>';}
+async function loadAdminData(){
+  if(!adminToken){adminOk=false;renderAdmin();return}
+  try{
+    db.records=await cloud('admin_load',{token:adminToken});
+    adminOk=true;renderAdmin();
+  }catch(e){
+    adminToken='';adminOk=false;try{sessionStorage.removeItem('ucsm_admin_token')}catch(x){}
+    renderAdmin();toast('La sesión administrativa venció. Ingresa nuevamente.','warn');
+  }
+}
+function adminLogout(){
+  let t=adminToken;adminToken='';adminOk=false;db.records=[];
+  try{sessionStorage.removeItem('ucsm_admin_token')}catch(e){}
+  renderAdmin();if(t)cloud('admin_logout',{token:t}).catch(()=>{});
+}
+function lockerMap(){
+  let m={};
+  db.records.forEach(r=>{if(r.status!=='completed')(r.lockers||[]).forEach(l=>m[l]=r)});
+  return m;
+}
+function statCard(icon,lbl,num,cls){return '<div class="stat '+cls+'"><div class="num">'+icon+' '+num+'</div><div class="lbl">'+lbl+'</div></div>'}
 function statsHTML(){
-  var act=db.records.filter(function(r){return r.status!=='completed';});
-  var nProc=act.filter(function(r){return r.status==='received';}).length;
-  var nReady=act.filter(function(r){return r.status==='ready';}).length;
-  var nComp=db.records.filter(function(r){return r.status==='completed';}).length;
-  var total=LOCKER_ROWS.length*LOCKER_COLS.length*LOCKER_SLOTS.length;
-  var free=total-Object.keys(lockerMap()).length;
+  let act=db.records.filter(r=>r.status!=='completed');
+  let nProc=act.filter(r=>r.status==='received').length,nReady=act.filter(r=>r.status==='ready').length,nComp=db.records.filter(r=>r.status==='completed').length;
+  let total=LOCKER_ROWS.length*LOCKER_COLS.length*LOCKER_SLOTS.length,free=total-Object.keys(lockerMap()).length;
   return '<div class="stat-grid">'+statCard('♨️','En esterilización',nProc,'sky')+statCard('✅','Listos para recojo',nReady,'mint')+statCard('🗄️','Casilleros libres',free,'purple')+statCard('🏁','Entregados',nComp,'plomo')+'</div>';
 }
 function adminCard(r){
-  var ready=evAt(r,'ready');var lp=lastPending(r);var lt=lockersText(r);
-  var h='<div class="rec-card"><div class="rec-head"><strong>'+r.code+'</strong><span class="badge-wrap">'+statusBadge(r)+'</span></div>';
-  h+='<div class="rec-name">'+esc(r.name)+'</div>';
-  h+='<div class="rec-meta">📦 '+r.packages+' paquete(s) · 🧰 '+esc(matsText(r))+'</div>';
-  h+='<div class="rec-meta">🕒 Entrega: <b>'+fmtDT(evAt(r,'delivery'))+'</b></div>';
-  h+='<div class="rec-meta">🗄️ Casillero(s): '+(lt?'<b class="locker-tag">'+esc(lt)+'</b>':'<span class="dim">sin asignar</span>')+(ready?' &nbsp;·&nbsp; ✅ Esterilizado: <b>'+fmtDT(ready)+'</b>':'')+'</div>';
-  if(lp){
-    h+='<div class="pend-note">⚠️ <b>PENDIENTE reportado</b> el '+fmtDT(lp.at)+(lp.note?': “'+esc(lp.note)+'”':'.')+'</div>';
-    h+='<div style="margin-top:8px"><button class="btn btn-mint btn-sm" onclick="resolvePending(\''+r.id+'\')">✔ CONFIRMAR ENTREGA DE PENDIENTES</button></div>';
-  }
-  h+='<div class="rec-actions">';
-  h+='<button class="btn btn-ghost btn-sm" onclick="openLockerPicker(\''+r.id+'\')">🗄️ '+(lt?'Cambiar casilleros':'Asignar casillero')+' ('+r.lockers.length+'/'+MAX_LOCKERS+')</button>';
-  if(r.status==='received'){h+='<button class="btn btn-mint btn-sm" onclick="markReady(\''+r.id+'\')">♨️ MARCAR ESTERILIZADO (LISTO)</button>';}
-  else{h+='<button class="btn btn-sky btn-sm" onclick="backToProcess(\''+r.id+'\')">↩ Volver a proceso</button>';}
-  h+='</div></div>';return h;
+  let ready=evAt(r,'ready'),lp=lastPending(r),lt=lockersText(r);
+  let h='<div class="rec-card"><div class="rec-head"><strong>'+r.code+'</strong><span class="badge-wrap">'+statusBadge(r)+'</span></div><div class="rec-name">'+esc(r.name)+'</div><div class="rec-meta">📦 '+r.packages+' paquete(s) · 🧰 '+esc(matsText(r))+'</div><div class="rec-meta">🕒 Entrega: <b>'+fmtDT(evAt(r,'delivery'))+'</b></div><div class="rec-meta">🗄️ Casillero(s): '+(lt?'<b class="locker-tag">'+esc(lt)+'</b>':'<span class="dim">sin asignar</span>')+(ready?' &nbsp;·&nbsp; ✅ Esterilizado: <b>'+fmtDT(ready)+'</b>':'')+'</div>';
+  if(lp)h+='<div class="pend-note">⚠️ <b>PENDIENTE reportado</b> el '+fmtDT(lp.at)+(lp.note?': “'+esc(lp.note)+'”':'.')+'</div><div style="margin-top:8px"><button class="btn btn-mint btn-sm" onclick="resolvePending(\''+r.id+'\')">✔ CONFIRMAR ENTREGA DE PENDIENTES</button></div>';
+  h+='<div class="rec-actions"><button class="btn btn-ghost btn-sm" onclick="openLockerPicker(\''+r.id+'\')">🗄️ '+(lt?'Cambiar casilleros':'Asignar casillero')+' ('+(r.lockers||[]).length+'/'+MAX_LOCKERS+')</button>';
+  h+=r.status==='received'?'<button class="btn btn-mint btn-sm" onclick="markReady(\''+r.id+'\')">♨️ MARCAR ESTERILIZADO (LISTO)</button>':'<button class="btn btn-sky btn-sm" onclick="backToProcess(\''+r.id+'\')">↩ Volver a proceso</button>';
+  return h+'</div></div>';
 }
 function queueHTML(){
-  var act=db.records.filter(function(r){return r.status!=='completed';})
-    .sort(function(a,b){return evAt(a,'delivery').localeCompare(evAt(b,'delivery'));});
-  if(!act.length){
-    return '<div class="card empty-card"><div class="empty-icon">🧺</div><h3 class="card-title">Sin registros activos</h3>'+
-    '<p class="card-sub">Cuando los estudiantes entreguen paquetes aparecerán aquí en cola.</p>'+
-    (db.records.length===0?'<button class="btn btn-ghost" onclick="seedDemo()">✨ Cargar datos de demostración</button>':'')+'</div>';
+  let act=db.records.filter(r=>r.status==='received').sort((a,b)=>(evAt(a,'delivery')||'').localeCompare(evAt(b,'delivery')||''));
+  if(!act.length)return '<div class="card empty-card"><div class="empty-icon">🧺</div><h3 class="card-title">Sin registros activos</h3><p class="card-sub">No hay paquetes actualmente en proceso de esterilización.</p></div>';
+  return '<div>'+act.map(adminCard).join('')+'</div>';
+}
+function readyHTML(){
+  let rows=db.records.filter(r=>r.status==='ready').slice().sort((a,b)=>{
+    let ar=evAt(a,'ready')||'', br=evAt(b,'ready')||'';
+    return br.localeCompare(ar);
+  });
+  if(!rows.length){
+    return '<div class="card empty-card"><div class="empty-icon">✅</div><h3 class="card-title">Sin paquetes listos</h3><p class="card-sub">Cuando un paquete sea marcado como esterilizado y listo para recojo, aparecerá aquí.</p></div>';
   }
-  var html='';for(var i=0;i<act.length;i++){html+=adminCard(act[i]);}
-  return '<div>'+html+'</div>';
+  let html='<div class="card"><div class="hist-top"><h3 class="m-title">✅ Listos para recojo ('+rows.length+')</h3></div><p class="card-sub">Desde aquí puedes revisar los paquetes listos. Si es necesario, puedes usar <b>↩ Volver a proceso</b> para regresarlos a esterilización.</p></div>';
+  html+='<div style="margin-top:12px">';
+  rows.forEach(r=>{html+=adminCard(r);});
+  html+='</div>';
+  return html;
 }
 function slotButtons(lm,mode,targetId){
-  var h='';
-  for(var ri=0;ri<LOCKER_ROWS.length;ri++){
-    var row=LOCKER_ROWS[ri];
+  let h='';
+  LOCKER_ROWS.forEach(row=>{
     h+='<div class="locker-row"><div class="locker-letter">'+row+'</div>';
-    for(var ci=0;ci<LOCKER_COLS.length;ci++){
-      var base=row+LOCKER_COLS[ci];
-      h+='<div class="locker-cell"><div class="lc-code">'+base+'</div>';
-      for(var si=0;si<LOCKER_SLOTS.length;si++){
-        var s=LOCKER_SLOTS[si];
-        var full=base+' - '+s;
-        var occ=lm[full];
-        var cls=occ?'used':'free';
-        var dis='';
+    LOCKER_COLS.forEach(col=>{
+      let base=row+col;h+='<div class="locker-cell"><div class="lc-code">'+base+'</div>';
+      LOCKER_SLOTS.forEach(s=>{
+        let full=base+' - '+s,occ=lm[full],cls=occ?'used':'free';
         if(mode==='pick'){
-          if(occ){dis=' disabled';if(occ.id===targetId){cls+=' mine';}}
+          let dis=occ?' disabled':'';
+          if(occ&&occ.id===targetId)cls+=' mine';
           h+='<button class="locker '+cls+'"'+dis+' onclick="pickLocker(\''+full+'\')">'+s+'</button>';
-        }else{
-          h+='<button class="locker '+cls+'" onclick="lockerCellClick(\''+full+'\')">'+s+'</button>';
-        }
-      }
+        }else h+='<button class="locker '+cls+'" onclick="lockerCellClick(\''+full+'\')">'+s+'</button>';
+      });
       h+='</div>';
-    }
+    });
     h+='</div>';
-  }
+  });
   return h;
 }
-function lockersHTML(){
-  var lm=lockerMap();
-  var h='<div class="card"><div class="legend"><span class="lg"><i class="dot free"></i>LIBRE (verde)</span><span class="lg"><i class="dot used"></i>OCUPADO (rojo)</span></div>';
-  h+=slotButtons(lm,'view',null);
-  h+='</div>';return h;
-}
+function lockersHTML(){return '<div class="card"><div class="legend"><span class="lg"><i class="dot free"></i>LIBRE (verde)</span><span class="lg"><i class="dot used"></i>OCUPADO (rojo)</span></div>'+slotButtons(lockerMap(),'view',null)+'</div>'}
 function lockerCellClick(full){
-  var occ=lockerMap()[full];
-  if(!occ){toast('Casillero '+full+' LIBRE ✔','mint');return;}
-  openModal('<h3 class="m-title">🗄️ Casillero '+esc(full)+' · OCUPADO</h3><div class="m-rows">'+
-    trow('Código',occ.code)+trow('Estudiante',esc(occ.name))+trow('Paquetes',occ.packages)+
-    trow('Materiales',esc(matsText(occ)))+trow('Entrega',fmtDT(evAt(occ,'delivery')))+
-    trow('Estado',(occ.status==='ready')?'✅ Listo para recojo':'♨️ En esterilización')+'</div>'+
-    '<div class="m-btns">'+
-    ((occ.status==='received')?'<button class="btn btn-mint" onclick="markReady(\''+occ.id+'\')">♨️ Marcar esterilizado (LISTO)</button>':'')+
-    '<button class="btn btn-amber" onclick="releaseSlot(\''+occ.id+'\',\''+full+'\')">🔓 Liberar este casillero</button>'+
-    '<button class="btn btn-ghost" onclick="closeModal()">Cerrar</button></div>');
+  let occ=lockerMap()[full];
+  if(!occ){toast('Casillero '+full+' LIBRE ✔','mint');return}
+  openModal('<h3 class="m-title">🗄️ Casillero '+esc(full)+' · OCUPADO</h3><div class="m-rows">'+trow('Código',occ.code)+trow('Estudiante',esc(occ.name))+trow('Paquetes',occ.packages)+trow('Materiales',esc(matsText(occ)))+trow('Entrega',fmtDT(evAt(occ,'delivery')))+trow('Estado',occ.status==='ready'?'✅ Listo para recojo':'♨️ En esterilización')+'</div><div class="m-btns">'+(occ.status==='received'?'<button class="btn btn-mint" onclick="markReady(\''+occ.id+'\')">♨️ Marcar esterilizado (LISTO)</button>':'')+'<button class="btn btn-amber" onclick="releaseSlot(\''+occ.id+'\',\''+full+'\')">🔓 Liberar este casillero</button><button class="btn btn-ghost" onclick="closeModal()">Cerrar</button></div>');
 }
 function openLockerPicker(id){
-  lockerTargetId=id;var rec=findRec(id);var lm=lockerMap();
-  var h='<h3 class="m-title">🗄️ Casilleros de '+rec.code+' ('+rec.lockers.length+'/'+MAX_LOCKERS+')</h3>'+
-  '<p class="card-sub">'+esc(rec.name)+' · '+rec.packages+' paquete(s). Toca casilleros LIBRES (verde); al asignarlos quedarán OCUPADOS (rojo). Máximo '+MAX_LOCKERS+' por estudiante.</p>';
-  if(rec.lockers.length){
-    h+='<div class="chips-label">Asignados actualmente (toca para quitar)</div><div class="my-lockers">';
-    for(var i=0;i<rec.lockers.length;i++){
-      h+='<button class="chip on" onclick="releaseSlot(\''+id+'\',\''+esc(rec.lockers[i])+'\')">🗑️ '+esc(rec.lockers[i])+'</button>';
-    }
-    h+='</div>';
-  }
-  h+=slotButtons(lm,'pick',id);
-  h+='<div class="m-btns"><button class="btn btn-ghost" onclick="closeModal()">Listo</button></div>';
+  lockerTargetId=id;let rec=findRec(id),lm=lockerMap();if(!rec)return;
+  let h='<h3 class="m-title">🗄️ Casilleros de '+rec.code+' ('+(rec.lockers||[]).length+'/'+MAX_LOCKERS+')</h3><p class="card-sub">'+esc(rec.name)+' · '+rec.packages+' paquete(s). Toca casilleros LIBRES (verde). Máximo '+MAX_LOCKERS+' por estudiante.</p>';
+  if((rec.lockers||[]).length){h+='<div class="chips-label">Asignados actualmente (toca para quitar)</div><div class="my-lockers">'+rec.lockers.map(l=>'<button class="chip on" onclick="releaseSlot(\''+id+'\',\''+l+'\')">🗑️ '+esc(l)+'</button>').join('')+'</div>'}
+  h+=slotButtons(lm,'pick',id)+'<div class="m-btns"><button class="btn btn-ghost" onclick="closeModal()">Listo</button></div>';
   openModal(h);
 }
-function pickLocker(full){
-  var rec=findRec(lockerTargetId);if(!rec)return;
-  if(rec.lockers.indexOf(full)>=0){toast('Ese casillero ya está asignado','warn');return;}
-  if(rec.lockers.length>=MAX_LOCKERS){toast('⚠️ Máximo '+MAX_LOCKERS+' casilleros por estudiante','warn');return;}
-  rec.lockers.push(full);
-  rec.events.push({type:'locker',at:nowISO(),locker:full});
-  saveDB();renderAdmin();openLockerPicker(rec.id);
-  toast('Casillero '+full+' ahora OCUPADO por '+rec.code+' ✔','warn');
+async function pickLocker(full){
+  let rec=findRec(lockerTargetId);if(!rec)return;
+  try{let upd=await cloud('assign_locker',{token:adminToken,id:rec.id,locker:full});upsertLocal(upd);renderAdmin();openLockerPicker(rec.id);toast('Casillero '+full+' ahora OCUPADO por '+rec.code+' ✔','warn')}catch(e){toast('⚠️ '+e.message,'warn')}
 }
-function releaseSlot(id,full){
-  var rec=findRec(id);if(!rec)return;
-  var idx=rec.lockers.indexOf(full);
-  if(idx>=0){rec.lockers.splice(idx,1);}
-  rec.events.push({type:'lockerFree',at:nowISO(),locker:full});
-  saveDB();renderAdmin();openLockerPicker(rec.id);
-  toast('Casillero '+full+' ahora LIBRE (verde)','mint');
+async function releaseSlot(id,full){
+  try{let upd=await cloud('release_locker',{token:adminToken,id,locker:full});upsertLocal(upd);renderAdmin();if($id('overlay').classList.contains('show'))openLockerPicker(id);toast('Casillero '+full+' ahora LIBRE (verde)','mint')}catch(e){toast('⚠️ '+e.message,'warn')}
 }
-function markReady(id){
-  var rec=findRec(id);if(!rec)return;
-  rec.status='ready';rec.events.push({type:'ready',at:nowISO()});
-  saveDB();closeModal();renderAdmin();toast(rec.code+' marcado como LISTO ✔','mint');
-}
-function backToProcess(id){
-  var rec=findRec(id);if(!rec)return;
-  rec.status='received';rec.events.push({type:'unready',at:nowISO()});
-  saveDB();renderAdmin();toast(rec.code+' vuelto a proceso');
-}
-function resolvePending(id){
-  var r=findRec(id);if(!r)return;
-  var lp=lastPending(r);if(!lp)return;
-  r.events.push({type:'resolve',at:nowISO(),ref:lp.at});
-  saveDB();renderAdmin();
-  toast('Pendientes de '+r.code+' confirmados como entregados ✔','mint');
-}
+async function markReady(id){try{let upd=await cloud('mark_ready',{token:adminToken,id});upsertLocal(upd);closeModal();renderAdmin();toast(upd.code+' marcado como LISTO ✔','mint')}catch(e){toast('⚠️ '+e.message,'warn')}}
+async function backToProcess(id){try{let upd=await cloud('back_process',{token:adminToken,id});upsertLocal(upd);renderAdmin();toast(upd.code+' vuelto a proceso')}catch(e){toast('⚠️ '+e.message,'warn')}}
+async function resolvePending(id){try{let upd=await cloud('resolve_pending',{token:adminToken,id});upsertLocal(upd);renderAdmin();toast('Pendientes de '+upd.code+' confirmados como entregados ✔','mint')}catch(e){toast('⚠️ '+e.message,'warn')}}
 function rowObj(r){
-  var pk=evLast(r,'pickup');var pc=evLast(r,'check');var ready=evAt(r,'ready');
-  var estado=(r.status==='completed')?'ENTREGADO (CONFORME)':((r.status==='ready')?'LISTO':'EN PROCESO');
-  var lp=lastPending(r);
-  if(lp)estado+=' · PENDIENTE REP.';
-  return {'Código':r.code,'Estudiante':r.name,'Paquetes':r.packages,'Materiales':matsText(r),'Casilleros':lockersText(r)||'','Entrega':fmtDT(evAt(r,'delivery')),'Listo':ready?fmtDT(ready):'','Recojo':pk?fmtDT(pk.at):(pc?fmtDT(pc.at):''),'Resultado Recojo':pk?pk.result:(pc?'PENDIENTE':''),'Detalle Pendiente':(pc&&!pk)?(pc.note||''):'','Estado':estado};
+  let pk=evLast(r,'pickup'),pc=evLast(r,'check'),ready=evAt(r,'ready'),estado=r.status==='completed'?'ENTREGADO (CONFORME)':r.status==='ready'?'LISTO':'EN PROCESO';
+  if(lastPending(r))estado+=' · PENDIENTE REP.';
+  return {'Código':r.code,'Estudiante':r.name,'Paquetes':r.packages,'Materiales':matsText(r),'Casilleros':lockersText(r)||'','Entrega':fmtDT(evAt(r,'delivery')),'Listo':ready?fmtDT(ready):'','Recojo':pk?fmtDT(pk.at):(pc?fmtDT(pc.at):''),'Resultado Recojo':pk?pk.result:(pc?'PENDIENTE':''),'Detalle Pendiente':pc?(pc.note||''):'','Estado':estado};
 }
-function activityToday(r){
-  var t=dstr(new Date());
-  for(var i=0;i<r.events.length;i++){if(dstr(r.events[i].at)===t)return true;}
-  return false;
-}
-function excelFallback(daily,tKey){
-  var html='<html><head><meta charset="UTF-8"></head><body><h2>Reporte Diario '+tKey+' — Esterilización UCSM</h2><table border="1"><tr><th>Código</th><th>Estudiante</th><th>Paquetes</th><th>Materiales</th><th>Casilleros</th><th>Entrega</th><th>Listo</th><th>Recojo</th><th>Resultado</th><th>Estado</th></tr>';
-  for(var i=0;i<daily.length;i++){
-    var o=rowObj(daily[i]);
-    html+='<tr><td>'+esc(o['Código'])+'</td><td>'+esc(o['Estudiante'])+'</td><td>'+o['Paquetes']+'</td><td>'+esc(o['Materiales'])+'</td><td>'+esc(o['Casilleros'])+'</td><td>'+esc(o['Entrega'])+'</td><td>'+esc(o['Listo'])+'</td><td>'+esc(o['Recojo'])+'</td><td>'+esc(o['Resultado Recojo'])+'</td><td>'+esc(o['Estado'])+'</td></tr>';
-  }
-  html+='</table></body></html>';
-  var blob=new Blob(['\uFEFF'+html],{type:'application/vnd.ms-excel'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ReporteDiario_Esterilizacion_'+tKey+'.xls';
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
-  URL.revokeObjectURL(a.href);toast('Reporte diario descargado ✔','mint');
-}
+function activityToday(r){let t=dstr(new Date());return (r.events||[]).some(e=>dstr(e.at)===t)}
 function exportExcel(){
-  var tKey=dstr(new Date());
-  var daily=db.records.filter(activityToday);
-  var all=db.records.slice().sort(function(a,b){return evAt(b,'delivery').localeCompare(evAt(a,'delivery'));});
-  if(daily.length===0){toast('⚠️ Hoy aún no hay actividad; se descargará solo el historial','warn');}
-  try{
-    if(window.XLSX){
-      var wb=XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(daily.map(rowObj)),'Reporte Diario');
-      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(all.map(rowObj)),'Historial General');
-      XLSX.writeFile(wb,'ReporteDiario_Esterilizacion_'+tKey+'.xlsx');
-      toast('Excel descargado en tu explorador de archivos ✔','mint');
-      return;
-    }
-    excelFallback(daily,tKey);
-  }catch(e){excelFallback(daily,tKey);}
+  let tKey=dstr(new Date()),daily=db.records.filter(activityToday),all=db.records.slice().sort((a,b)=>(evAt(b,'delivery')||'').localeCompare(evAt(a,'delivery')||''));
+  if(!window.XLSX){toast('⚠️ No se pudo cargar el exportador Excel','warn');return}
+  let wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(daily.map(rowObj)),'Reporte Diario');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(all.map(rowObj)),'Historial General');
+  XLSX.writeFile(wb,'ReporteDiario_Esterilizacion_'+tKey+'.xlsx');
+  toast('Excel descargado ✔','mint');
 }
 function exportCSV(){
-  var head=['Codigo','Estudiante','Paquetes','Materiales','Casilleros','FechaHora_Entrega','FechaHora_Listo','FechaHora_Recojo','Resultado_Recojo','Detalle_Pendiente','Estado'];
-  var lines=[head.join(';')];
-  var all=db.records.slice();
-  for(var i=0;i<all.length;i++){
-    var o=rowObj(all[i]);
-    var cell=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';};
-    lines.push([cell(o['Código']),cell(o['Estudiante']),cell(o['Paquetes']),cell(o['Materiales']),cell(o['Casilleros']),cell(o['Entrega']),cell(o['Listo']),cell(o['Recojo']),cell(o['Resultado Recojo']),cell(o['Detalle Pendiente']),cell(o['Estado'])].join(';'));
-  }
-  var blob=new Blob(['\uFEFF'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='historial_esterilizacion_ucsm.csv';
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
-  URL.revokeObjectURL(a.href);toast('CSV exportado ✔','mint');
+  let rows=db.records.map(rowObj),cols=['Código','Estudiante','Paquetes','Materiales','Casilleros','Entrega','Listo','Recojo','Resultado Recojo','Detalle Pendiente','Estado'];
+  let cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  let data=[cols.join(';'),...rows.map(o=>cols.map(c=>cell(o[c])).join(';'))].join('\n');
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+data],{type:'text/csv;charset=utf-8'}));a.download='historial_esterilizacion_ucsm.csv';document.body.appendChild(a);a.click();a.remove();
+}
+function histStatusKey(r){
+  if(r.status==='completed')return 'completed';
+  if(lastPending(r))return 'pending';
+  if(r.status==='ready')return 'ready';
+  return 'received';
+}
+function filterHistoryRows(rows){
+  let q=(histFilter.q||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let from=histFilter.from?new Date(histFilter.from+'T00:00:00'):null;
+  let to=histFilter.to?new Date(histFilter.to+'T23:59:59'):null;
+  return rows.filter(r=>{
+    if(q){
+      let hay=(r.code+' '+r.name+' '+matsText(r)+' '+(lockersText(r)||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      if(!hay.includes(q))return false;
+    }
+    if(histFilter.status!=='all' && histStatusKey(r)!==histFilter.status)return false;
+    let at=evAt(r,'delivery');
+    if(at){
+      let d=new Date(at);
+      if(from && d<from)return false;
+      if(to && d>to)return false;
+    }else if(from||to){
+      return false;
+    }
+    return true;
+  });
+}
+function applyHistFilters(){
+  histFilter.q=($id('histQ')?.value||'').trim();
+  histFilter.status=$id('histStatus')?.value||'all';
+  histFilter.from=$id('histFrom')?.value||'';
+  histFilter.to=$id('histTo')?.value||'';
+  renderAdmin();
+}
+function clearHistFilters(){
+  histFilter={q:'',status:'all',from:'',to:''};
+  renderAdmin();
 }
 function histHTML(){
-  var rows=db.records.slice().sort(function(a,b){return evAt(b,'delivery').localeCompare(evAt(a,'delivery'));});
-  var h='<div class="card"><div class="hist-top"><h3 class="m-title">📑 Historial general ('+rows.length+' registros · retención 6 meses)</h3>'+
-  '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-excel btn-sm" onclick="exportExcel()">📗 Excel · Reporte diario</button>'+
-  '<button class="btn btn-ghost btn-sm" onclick="exportCSV()">CSV</button></div></div>';
-  h+='<div class="table-wrap"><table><thead><tr><th>Código</th><th>Estudiante</th><th>Paq.</th><th>Materiales</th><th>Casillero(s)</th><th>🕒 Entrega</th><th>🕒 Listo</th><th>🕒 Recojo</th><th>Estado</th></tr></thead><tbody>';
-  for(var i=0;i<rows.length;i++){
-    var r=rows[i];
-    var o=rowObj(r);
-    var pk=evLast(r,'pickup');var pc=evLast(r,'check');var ready=evAt(r,'ready');
-    h+='<tr><td><b>'+r.code+'</b></td><td>'+esc(r.name)+'</td><td>'+r.packages+'</td><td>'+esc(matsText(r))+'</td><td>'+esc(lockersText(r)||'—')+'</td><td>'+fmtDT(evAt(r,'delivery'))+'</td><td>'+(ready?fmtDT(ready):'—')+'</td><td>'+(pk?fmtDT(pk.at):(pc?fmtDT(pc.at)+' (PEND.)':'—'))+'</td><td>'+esc(o['Estado'])+'</td></tr>';
+  let allRows=db.records.filter(r=>r.status!=='completed').slice().sort((a,b)=>(evAt(b,'delivery')||'').localeCompare(evAt(a,'delivery')||''));
+  let rows=filterHistoryRows(allRows);
+  let h='<div class="card"><div class="hist-top"><h3 class="m-title">📑 Historial general ('+rows.length+' de '+allRows.length+' registros)</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-excel btn-sm" onclick="exportExcel()">📗 Excel · Reporte diario</button><button class="btn btn-ghost btn-sm" onclick="exportCSV()">CSV</button></div></div>'+
+  '<div class="hist-filters">'+
+    '<div class="field wide"><label>Buscar</label><input id="histQ" class="input" type="text" placeholder="Código, estudiante, material o casillero" value="'+esc(histFilter.q)+'"></div>'+
+    '<div class="field"><label>Estado</label><select id="histStatus" class="input">'+
+      '<option value="all"'+(histFilter.status==='all'?' selected':'')+'>Todos</option>'+
+      '<option value="received"'+(histFilter.status==='received'?' selected':'')+'>En esterilización</option>'+
+      '<option value="ready"'+(histFilter.status==='ready'?' selected':'')+'>Listo</option>'+
+      '<option value="pending"'+(histFilter.status==='pending'?' selected':'')+'>Pendiente</option>'+
+    '</select></div>'+
+    '<div class="field"><label>Desde</label><input id="histFrom" class="input" type="date" value="'+esc(histFilter.from)+'"></div>'+
+    '<div class="field"><label>Hasta</label><input id="histTo" class="input" type="date" value="'+esc(histFilter.to)+'"></div>'+
+    '<button class="btn btn-primary btn-sm" onclick="applyHistFilters()">🔎 Filtrar</button>'+
+    '<button class="btn btn-ghost btn-sm" onclick="clearHistFilters()">↺ Limpiar</button>'+
+  '</div>'+
+  (rows.length?'<div class="table-wrap"><table><thead><tr><th>Código</th><th>Estudiante</th><th>Paq.</th><th>Materiales</th><th>Casillero(s)</th><th>🕒 Entrega</th><th>🕒 Listo</th><th>🕒 Recojo</th><th>Estado</th></tr></thead><tbody>':'<div class="empty-card"><div class="empty-icon">🔎</div><h3 class="card-title">Sin resultados</h3><p class="card-sub">No hay registros que coincidan con los filtros seleccionados.</p></div>');
+  rows.forEach(r=>{let o=rowObj(r),pk=evLast(r,'pickup'),pc=evLast(r,'check'),ready=evAt(r,'ready');h+='<tr><td><b>'+r.code+'</b></td><td>'+esc(r.name)+'</td><td>'+r.packages+'</td><td>'+esc(matsText(r))+'</td><td>'+esc(lockersText(r)||'—')+'</td><td>'+fmtDT(evAt(r,'delivery'))+'</td><td>'+(ready?fmtDT(ready):'—')+'</td><td>'+(pk?fmtDT(pk.at):(pc?fmtDT(pc.at)+' (PEND.)':'—'))+'</td><td>'+esc(o['Estado'])+'</td></tr>'});
+  if(rows.length)h+='</tbody></table></div>';
+  return h+'</div>';
+}
+function filterDeliveredRows(rows){
+  let q=(deliveredFilter.q||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let from=deliveredFilter.from?new Date(deliveredFilter.from+'T00:00:00'):null;
+  let to=deliveredFilter.to?new Date(deliveredFilter.to+'T23:59:59'):null;
+  return rows.filter(r=>{
+    if(q){
+      let hay=(r.code+' '+r.name+' '+matsText(r)).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      if(!hay.includes(q))return false;
+    }
+    let pk=evLast(r,'pickup');
+    let at=pk?pk.at:evAt(r,'delivery');
+    if(at){
+      let d=new Date(at);
+      if(from && d<from)return false;
+      if(to && d>to)return false;
+    }else if(from||to){
+      return false;
+    }
+    return true;
+  });
+}
+function applyDeliveredFilters(){
+  deliveredFilter.q=($id('delivQ')?.value||'').trim();
+  deliveredFilter.from=$id('delivFrom')?.value||'';
+  deliveredFilter.to=$id('delivTo')?.value||'';
+  renderAdmin();
+}
+function clearDeliveredFilters(){
+  deliveredFilter={q:'',from:'',to:''};
+  renderAdmin();
+}
+function deliveredHTML(){
+  let allRows=db.records.filter(r=>r.status==='completed').slice().sort((a,b)=>{
+    let ap=evLast(a,'pickup'),bp=evLast(b,'pickup');
+    return ((bp&&bp.at)||'').localeCompare((ap&&ap.at)||'');
+  });
+  let rows=filterDeliveredRows(allRows);
+  let h='<div class="card"><div class="hist-top"><h3 class="m-title">🏁 Entregados ('+rows.length+' de '+allRows.length+')</h3>'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-excel btn-sm" onclick="exportExcel()">📗 Excel</button><button class="btn btn-ghost btn-sm" onclick="exportCSV()">CSV</button></div></div>'+
+  '<div class="hist-filters">'+
+    '<div class="field wide"><label>Buscar</label><input id="delivQ" class="input" type="text" placeholder="Código, estudiante o material" value="'+esc(deliveredFilter.q)+'"></div>'+
+    '<div class="field"><label>Desde</label><input id="delivFrom" class="input" type="date" value="'+esc(deliveredFilter.from)+'"></div>'+
+    '<div class="field"><label>Hasta</label><input id="delivTo" class="input" type="date" value="'+esc(deliveredFilter.to)+'"></div>'+
+    '<button class="btn btn-primary btn-sm" onclick="applyDeliveredFilters()">🔎 Filtrar</button>'+
+    '<button class="btn btn-ghost btn-sm" onclick="clearDeliveredFilters()">↺ Limpiar</button>'+
+  '</div>';
+  if(!rows.length){
+    h+='<div class="empty-card"><div class="empty-icon">🏁</div><h3 class="card-title">Sin entregados</h3><p class="card-sub">No hay registros entregados que coincidan con los filtros seleccionados.</p></div></div>';
+    return h;
   }
-  h+='</tbody></table></div></div>';return h;
+  h+='<div class="table-wrap"><table><thead><tr><th>Código</th><th>Estudiante</th><th>Paq.</th><th>Materiales</th><th>🕒 Entrega inicial</th><th>🕒 Recojo</th><th>Estado</th></tr></thead><tbody>';
+  rows.forEach(r=>{
+    let pk=evLast(r,'pickup');
+    h+='<tr><td><b>'+r.code+'</b></td><td>'+esc(r.name)+'</td><td>'+r.packages+'</td><td>'+esc(matsText(r))+'</td><td>'+fmtDT(evAt(r,'delivery'))+'</td><td>'+(pk?fmtDT(pk.at):'—')+'</td><td><span class="badge completed">✔ ENTREGADO</span></td></tr>';
+  });
+  h+='</tbody></table></div></div>';
+  return h;
 }
 function renderAdmin(){
-  var area=$id('viewAdmin');
-  if(!area)return;
+  let area=$id('viewAdmin');if(!area)return;
   if(!adminOk){
     area.innerHTML=pinHTML();
-    var pi=$id('pinInput');
-    if(pi){pi.addEventListener('keydown',function(e){if(e.key==='Enter')adminLogin();});}
+    let pi=$id('pinInput');if(pi)pi.addEventListener('keydown',e=>{if(e.key==='Enter')adminLogin()});
     return;
   }
-  var h='<div class="admin-top"><div class="admin-tabs">'+
-    '<button class="atab'+(uiAdminTab==='cola'?' on':'')+'" onclick="switchAdminTab(\'cola\')">🧺 Cola activa</button>'+
-    '<button class="atab'+(uiAdminTab==='lockers'?' on':'')+'" onclick="switchAdminTab(\'lockers\')">🗄️ Casilleros A–E</button>'+
-    '<button class="atab'+(uiAdminTab==='hist'?' on':'')+'" onclick="switchAdminTab(\'hist\')">📑 Historial</button></div>'+
-    '<div class="admin-actions"><button class="btn btn-excel btn-sm" onclick="exportExcel()">📗 Excel</button>'+
-    '<button class="btn btn-ghost btn-sm" onclick="openChangePin()">🔑 PIN</button>'+
-    '<button class="btn btn-outline btn-sm" onclick="adminLogout()">🚪 Salir</button></div></div>';
+  let h='<div class="admin-top"><div class="admin-tabs"><button class="atab'+(uiAdminTab==='cola'?' on':'')+'" onclick="switchAdminTab(\'cola\')">🧺 Cola activa</button><button class="atab'+(uiAdminTab==='listos'?' on':'')+'" onclick="switchAdminTab(\'listos\')">✅ Listos para recojo</button><button class="atab'+(uiAdminTab==='lockers'?' on':'')+'" onclick="switchAdminTab(\'lockers\')">🗄️ Casilleros A–E</button><button class="atab'+(uiAdminTab==='hist'?' on':'')+'" onclick="switchAdminTab(\'hist\')">📑 Historial</button><button class="atab'+(uiAdminTab==='entregados'?' on':'')+'" onclick="switchAdminTab(\'entregados\')">🏁 Entregados</button></div><div class="admin-actions"><button class="btn btn-excel btn-sm" onclick="exportExcel()">📗 Excel</button><button class="btn btn-ghost btn-sm" onclick="openChangePin()">🔑 PIN</button><button class="btn btn-outline btn-sm" onclick="adminLogout()">🚪 Salir</button></div></div>';
   h+=statsHTML();
-  if(uiAdminTab==='cola'){h+=queueHTML();}
-  else if(uiAdminTab==='lockers'){h+=lockersHTML();}
-  else{h+=histHTML();}
+  if(uiAdminTab==='cola')h+=queueHTML();
+  else if(uiAdminTab==='listos')h+=readyHTML();
+  else if(uiAdminTab==='lockers')h+=lockersHTML();
+  else if(uiAdminTab==='hist')h+=histHTML();
+  else h+=deliveredHTML();
   area.innerHTML=h;
+  if(uiAdminTab==='hist'){
+    let hq=$id('histQ');
+    if(hq)hq.addEventListener('keydown',e=>{if(e.key==='Enter')applyHistFilters()});
+  }
+  if(uiAdminTab==='entregados'){
+    let dq=$id('delivQ');
+    if(dq)dq.addEventListener('keydown',e=>{if(e.key==='Enter')applyDeliveredFilters()});
+  }
 }
 function openChangePin(){
-  openModal('<h3 class="m-title">🔑 Cambiar PIN del administrador</h3>'+
-  '<div class="field" style="margin-top:10px"><label>Nuevo PIN (4 a 8 dígitos)</label><input id="newPin1" type="password" class="input" inputmode="numeric" maxlength="8"></div>'+
-  '<div class="field"><label>Repetir nuevo PIN</label><input id="newPin2" type="password" class="input" inputmode="numeric" maxlength="8"></div>'+
-  '<div class="m-btns"><button class="btn btn-primary" onclick="savePin()">💾 Guardar nuevo PIN</button>'+
-  '<button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div>');
+  openModal('<h3 class="m-title">🔑 Cambiar PIN del administrador</h3><div class="field" style="margin-top:10px"><label>Nuevo PIN (4 a 8 dígitos)</label><input id="newPin1" type="password" class="input" inputmode="numeric" maxlength="8"></div><div class="field"><label>Repetir nuevo PIN</label><input id="newPin2" type="password" class="input" inputmode="numeric" maxlength="8"></div><div class="m-btns"><button class="btn btn-primary" onclick="savePin()">💾 Guardar nuevo PIN</button><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div>');
 }
-function savePin(){
-  var a=$id('newPin1').value.trim(),b=$id('newPin2').value.trim();
-  if(!/^\d{4,8}$/.test(a)){toast('⚠️ El PIN debe tener de 4 a 8 dígitos','warn');return;}
-  if(a!==b){toast('⚠️ Los PIN no coinciden','warn');return;}
-  db.pin=a;saveDB();closeModal();toast('PIN actualizado y guardado de forma permanente ✔','mint');
+async function savePin(){
+  let a=$id('newPin1').value.trim(),b=$id('newPin2').value.trim();
+  if(!/^\d{4,8}$/.test(a)){toast('⚠️ El PIN debe tener de 4 a 8 dígitos','warn');return}
+  if(a!==b){toast('⚠️ Los PIN no coinciden','warn');return}
+  try{await cloud('change_pin',{token:adminToken,pin:a});closeModal();toast('PIN actualizado y guardado en la nube ✔','mint')}catch(e){toast('⚠️ '+e.message,'warn')}
 }
-function seedDemo(){
-  var H=3600000,now=Date.now();
-  db.usedCodes=['K7Q2M','T5XW9','B3N8C','Z9R4H'];
-  db.records=[
-    {id:uid(),code:'K7Q2M',name:'María Quispe Huanca',packages:4,materials:['Cubetas','Espejos'],other:'',lockers:['A3 - II','A4 - I'],status:'received',
-     events:[{type:'delivery',at:new Date(now-3*H).toISOString()},{type:'locker',at:new Date(now-2.8*H).toISOString(),locker:'A3 - II'},{type:'locker',at:new Date(now-2.7*H).toISOString(),locker:'A4 - I'}]},
-    {id:uid(),code:'T5XW9',name:'Jorge Salas Medina',packages:1,materials:['Material de Cirugía'],other:'',lockers:['B7 - I'],status:'ready',
-     events:[{type:'delivery',at:new Date(now-6*H).toISOString()},{type:'locker',at:new Date(now-5.5*H).toISOString(),locker:'B7 - I'},{type:'ready',at:new Date(now-1*H).toISOString()}]},
-    {id:uid(),code:'B3N8C',name:'Diego Torres Nina',packages:2,materials:['Curetas','Botadores'],other:'',lockers:['D5 - I'],status:'ready',
-     events:[{type:'delivery',at:new Date(now-5*H).toISOString()},{type:'locker',at:new Date(now-4.9*H).toISOString(),locker:'D5 - I'},{type:'ready',at:new Date(now-2*H).toISOString()},{type:'check',result:'PENDIENTE',note:'Falta 1 paquete: botadores y curetas.',at:new Date(now-1.5*H).toISOString()}]},
-    {id:uid(),code:'Z9R4H',name:'Lucía Ramos Paredes',packages:3,materials:['Fórceps','Otros'],other:'Cubetas de impresión',lockers:['C2 - I'],status:'completed',
-     events:[{type:'delivery',at:new Date(now-26*H).toISOString()},{type:'locker',at:new Date(now-25*H).toISOString(),locker:'C2 - I'},{type:'ready',at:new Date(now-25*H).toISOString()},{type:'pickup',result:'CONFORME',at:new Date(now-24*H).toISOString()}]}
-  ];
-  saveDB();renderAdmin();toast('Datos de demostración cargados ✔','mint');
-}
-
 function initApp(){
   $id('hdrLogo').src=LOGO_URL;
-  purgeOld();
   renderChips();
   $id('chipsBox').addEventListener('click',chipClick);
-  $id('pkgCount').addEventListener('change',function(){var i=$id('pkgCount');var v=parseInt(i.value,10);if(isNaN(v))v=1;i.value=Math.min(60,Math.max(1,v));});
-  $id('pickSearch').addEventListener('keydown',function(e){if(e.key==='Enter')searchPickup();});
-  $id('overlay').addEventListener('click',function(e){if(e.target.id==='overlay')closeModal();});
-  window.addEventListener('beforeunload',function(){saveDB();});
-  window.addEventListener('pagehide',function(){saveDB();});
+  $id('pkgCount').addEventListener('change',function(){let v=parseInt(this.value,10);if(isNaN(v))v=1;this.value=Math.min(60,Math.max(1,v))});
+  $id('pickSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchPickup()});
+  $id('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal()});
   tickClock();setInterval(tickClock,1000);
   switchRole('student');
 }
 initApp();
 </script>
+</body>
+</html>
 </body>
 </html>
